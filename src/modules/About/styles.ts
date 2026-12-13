@@ -1,9 +1,12 @@
 import { SxProps, Theme } from '@mui/material';
 
+import { fadeInUp } from '../../utils/animations';
+
 type Key = 'sectionContainer' | 'message' | 'textContainer';
 
 export const styles: Record<Key, SxProps<Theme>> = {
   sectionContainer: (theme: Theme) => ({
+    ...fadeInUp,
     textAlign: 'left',
     display: 'flex',
     flexDirection: 'column',
