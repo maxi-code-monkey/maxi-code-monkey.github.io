@@ -32,3 +32,17 @@ ESLint config lives in `eslintrc.js` (no leading dot, so ESLint may not pick it 
 - Each component/module has a `styles.ts` exporting `styles: Record<Key, SxProps<Theme>>`, consumed via `sx={styles.foo}`. Style entries are often functions of `theme`.
 - Theme (dark palette, colors, typography overrides for h1–h3/body1) is in `src/utils/theme.ts`; use `theme.palette.text.*` etc. rather than hard-coded colors.
 - Entrance animations are shared from `src/utils/animations.ts` (`fadeInUp`, spread into a style object); they respect `prefers-reduced-motion`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
