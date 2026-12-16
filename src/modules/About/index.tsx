@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography, Container } from '@mui/material';
 
+import type { SectionProps } from '../../constants/sections';
 import SectionTitle from '../../components/SectionTitle';
 import InlineTypography from '../../components/InlineTypography';
 
@@ -8,13 +9,13 @@ import { profile, yearsSince } from '../../constants/profile';
 import { styles } from './styles';
 import Hero from '../../components/Hero';
 
-const About = () => {
+const About = ({ id, number, title }: SectionProps) => {
   const yearsOfExperience = yearsSince(profile.careerStartYear);
   const yearsOfExperienceusingReact = yearsSince(profile.reactStartYear);
 
   return (
-    <Box sx={styles.sectionContainer} id="about">
-      <SectionTitle number="01." name="About Me" />
+    <Box sx={styles.sectionContainer} id={id}>
+      <SectionTitle number={number} name={title} />
       <Hero />
       <Box className='text-container' sx={styles.textContainer}>
         <Typography sx={styles.message} variant="body1">

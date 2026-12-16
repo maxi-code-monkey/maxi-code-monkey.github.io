@@ -1,16 +1,17 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
+import type { SectionProps } from '../../constants/sections';
 import SectionTitle from '../../components/SectionTitle';
 import QuoteList from '../../components/Quotes';
 import { ReferralQuotes } from '../../constants/quotes';
 
 import { styles } from './styles';
 
-const Referrals = () => {
+const Referrals = ({ id, number, title }: SectionProps) => {
   return (
-    <Box sx={styles.sectionContainer} id="work-referrals">
-      <SectionTitle number="02." name="Work Referrals" />
+    <Box sx={styles.sectionContainer} id={id}>
+      <SectionTitle number={number} name={title} />
       <QuoteList quotes={ReferralQuotes} />
     </Box>
   );

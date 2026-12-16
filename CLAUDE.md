@@ -18,7 +18,8 @@ ESLint config lives in `eslintrc.js` (no leading dot, so ESLint may not pick it 
 
 ## Architecture
 
-- `src/components/TwoColumns` is the real page layout: `MainInfo` in the left column; `About`, `Referrals`, `Experience`, `Contact` stacked in the right column. To add or reorder a page section, edit this file.
+- `src/constants/sections.ts` is the ordered declaration of the right-column sections (`About`, `Referrals`, `Experience`, `Contact`). To add or reorder a section, edit that array only: displayed numbers (01, 02, ...) come from array position, and each entry sets the anchor `id`, title, optional wrapper `className` (the About entry keeps `about-container`) and whether it sits in the scroll-to-top region (`scrollToTop`; those entries must be adjacent). Section modules receive `id`, `number` and `title` as props and don't hard-code them.
+- `src/components/TwoColumns` is the page layout: `MainInfo` in the left column, and it iterates the sections declaration in the right column.
 - `src/modules/*` are the page sections; `src/components/*` are reusable building blocks they use (`SectionTitle`, `ExperienceCard`, `Quotes`, `Pill`, etc.).
 - Content is data, not markup: work history is in `src/constants/work-experiences.ts` (typed by `ExperienceCardProps`), referral quotes in `src/constants/quotes.ts` (images in `src/assets/img`). The CV PDF is `src/assets/pdf/Maximiliano_Gomez.pdf` (PDF imports are typed by `@types/pdf/index.d.ts`).
 - Profile facts (name, role title, emails, social/calendar links, career start years) live in `src/constants/profile.ts`; years of experience are derived there (`yearsSince`). `MainInfo`, `Hero`, `About` and `Contact` read from it, so change these facts only in that module. Past job titles in `work-experiences.ts` are history, not profile.
