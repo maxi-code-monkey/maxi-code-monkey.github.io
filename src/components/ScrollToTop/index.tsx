@@ -22,7 +22,7 @@ const ScrollToTop = ({
         sx={styles.container}
       >
         <Fab sx={styles.fab} size="large" aria-label="scroll to top">
-          <KeyboardArrowUpIcon sx={styles.icon} />
+          Scroll To Top <KeyboardArrowUpIcon sx={styles.icon} />
         </Fab>
       </Box>
     </Fade>

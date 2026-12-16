@@ -14,7 +14,7 @@ export const getTheme = () => {
         dark: "#112240",
       },
       background: {
-        default: "#434", // Modules Background
+        default: "#000c1c", // Modules Background
         paper: "#ccd6f6", // Header Border
       },
       text: {
