@@ -1,6 +1,5 @@
 /* eslint-disable react/state-in-constructor */
 import { Button } from '@mui/material';
-import { useQueryClient, QueryCache } from '@tanstack/react-query';
 import React from 'react';
 
 interface Props {
@@ -10,14 +9,6 @@ interface Props {
 
 interface State {
   error: Error | null;
-}
-
-interface ProviderProps {
-  children: (cache: QueryCache) => JSX.Element;
-}
-
-function QueryCacheProvider(props: ProviderProps) {
-  return props.children(useQueryClient().getQueryCache());
 }
 
 export default class ErrorBoundary extends React.Component<Props, State> {
@@ -32,23 +23,18 @@ export default class ErrorBoundary extends React.Component<Props, State> {
     const { children } = this.props;
     if (error) {
       return (
-        <QueryCacheProvider>
-          {(cache: QueryCache) => (
-            <>
-              <pre>{error.message}</pre>
-              <Button
-                onClick={() => {
-                  cache.clear();
-                  const { onReset } = this.props;
-                  this.setState({ error: null });
-                  onReset?.();
-                }}
-              >
-                RESET
-              </Button>
-            </>
-          )}
-        </QueryCacheProvider>
+        <>
+          <pre>{error.message}</pre>
+          <Button
+            onClick={() => {
+              const { onReset } = this.props;
+              this.setState({ error: null });
+              onReset?.();
+            }}
+          >
+            RESET
+          </Button>
+        </>
       );
     }
     return children;
