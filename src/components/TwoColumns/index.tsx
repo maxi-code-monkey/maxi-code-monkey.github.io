@@ -7,11 +7,9 @@ import MainInfo from "../../modules/MainInfo";
 import Referrals from "../../modules/Referrals";
 import WorkExperience from "../../modules/Experience";
 
-import { WithScrollToTop } from "../../hoc/withScrollToTop/withScrollToTop";
+import ScrollToTop from "../../components/ScrollToTop";
 
 import { styles } from './styles';
-
-const scrollToTopSelector = 'about-container';
 
 const TwoColumns = () => {
   return (
@@ -20,16 +18,14 @@ const TwoColumns = () => {
         <MainInfo />
       </Box>
       <Box className='right-column' sx={styles.rightColumn} component={'div'}>
-        <Box className={scrollToTopSelector}>
+        <Box className='about-container'>
           <About />
         </Box>
         <Referrals />
-        <WithScrollToTop selector={`.${scrollToTopSelector}`}>
-          <>
-            <WorkExperience />
-            <Contact />
-          </>
-        </WithScrollToTop>
+        <ScrollToTop>
+          <WorkExperience />
+          <Contact />
+        </ScrollToTop>
       </Box>
     </Box>
   )
