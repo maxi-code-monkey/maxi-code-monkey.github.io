@@ -7,6 +7,7 @@ import { ReactComponent as LinkedinIcon } from '../../assets/svg/linkedin-40.svg
 import { ReactComponent as OutlookIcon } from '../../assets/svg/outlook-40.svg';
 import { ReactComponent as GmailIcon } from '../../assets/svg/gmail-40.svg';
 
+import { profile, mailto } from '../../constants/profile';
 import { styles } from './styles';
 
 const MainInfo = () => {
@@ -18,10 +19,10 @@ const MainInfo = () => {
       <Box sx={styles.contentContainer} className='content-container'>
         <Box className='text-container'>
           <Typography className='name' variant='h2' sx={styles.name}>
-            Maxi Gomez
+            {profile.name}
           </Typography>
           <Typography className='work-title' variant='h3' sx={styles.workTitle}>
-            Senior Frontend Engineer
+            {profile.roleTitle}
           </Typography>
           <Typography className='description' variant='body1' sx={styles.description}>
             I love to build all kind of new and exciting things.
@@ -29,22 +30,22 @@ const MainInfo = () => {
         </Box>
         <Box className='links-container' sx={styles.linksContainer}>
           <Box className='gh-link' sx={styles.link}>
-            <Link target="_blank" href="https://www.github.com/maxi-code-monkey/" underline="none">
+            <Link target="_blank" href={profile.links.github} underline="none">
               <GitHubIcon />
             </Link>
           </Box>
           <Box className='lkn-link' sx={styles.link}>
-            <Link target="_blank" href="https://www.linkedin.com/in/maximiliano-gomez-49ba1ab2/" underline="none">
+            <Link target="_blank" href={profile.links.linkedin} underline="none">
               <LinkedinIcon />
             </Link>
           </Box>
           <Box className='outlook-link' sx={styles.link}>
-            <Link target="_blank" href="mailto:maxi.gomez.tumini@live.com" underline="none">
+            <Link target="_blank" href={mailto(profile.emails.live)} underline="none">
               <OutlookIcon/>
             </Link>
           </Box>
           <Box className='gmail-link' sx={styles.link}>
-            <Link target="_blank" href="mailto:maxi.gomez.tumini@gmail.com" underline="none">
+            <Link target="_blank" href={mailto(profile.emails.gmail)} underline="none">
               <GmailIcon />
             </Link>
           </Box>

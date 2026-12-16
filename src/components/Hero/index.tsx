@@ -3,6 +3,7 @@ import { Box, Typography, Container } from '@mui/material';
 import BodyButton from '../BodyButton';
 import Pdf from '../../assets/pdf/Maximiliano_Gomez.pdf';
 
+import { profile } from '../../constants/profile';
 import { styles } from './styles';
 
 const Hero = () => {
@@ -13,10 +14,10 @@ const Hero = () => {
           Hey, welcome to my personal portfolio!
         </Typography>
         <Typography sx={styles.bio} variant="body1">
-          I´m a passionate Senior Software Engineer who's been doing what he loves ever since 2011.
+          I´m a passionate {profile.roleTitle} who's been doing what he loves ever since {profile.careerStartYear}.
         </Typography>
         <Box display="flex" flexDirection={{ xs: 'column', sm: 'row' }}>
-          <BodyButton text="Schedule a meeting with me" isALink linkHref="https://calendly.com/maxi-gomez-tumini/30min" />
+          <BodyButton text="Schedule a meeting with me" isALink linkHref={profile.links.calendly} />
           <BodyButton text="Download my resume!" isALink linkHref={Pdf} />
         </Box>
       </Container>

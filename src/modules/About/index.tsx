@@ -4,12 +4,13 @@ import { Box, Typography, Container } from '@mui/material';
 import SectionTitle from '../../components/SectionTitle';
 import InlineTypography from '../../components/InlineTypography';
 
+import { profile, yearsSince } from '../../constants/profile';
 import { styles } from './styles';
 import Hero from '../../components/Hero';
 
 const About = () => {
-  const yearsOfExperience = new Date().getFullYear() - 2011;
-  const yearsOfExperienceusingReact = new Date().getFullYear() - 2016;
+  const yearsOfExperience = yearsSince(profile.careerStartYear);
+  const yearsOfExperienceusingReact = yearsSince(profile.reactStartYear);
 
   return (
     <Box sx={styles.sectionContainer} id="about">
@@ -18,7 +19,7 @@ const About = () => {
       <Box className='text-container' sx={styles.textContainer}>
         <Typography sx={styles.message} variant="body1">
           I´ve been working on IT as a Software Engineer for {yearsOfExperience} years now. I started this journey as a Backend Developer with .NET
-          back in 2011. Five years later I started walking down another path as a Fullstack Developer with the launch of Angular JS.
+          back in {profile.careerStartYear}. {profile.reactStartYear - profile.careerStartYear} years later I started walking down another path as a Fullstack Developer with the launch of Angular JS.
         </Typography>
         <Typography sx={styles.message} variant="body1">
           Fast-forward to today and for the last {yearsOfExperienceusingReact} years I´ve been working mainly with {' '}

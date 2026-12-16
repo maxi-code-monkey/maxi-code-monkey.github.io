@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import BodyButton from '../../components/BodyButton';
 import SectionTitle from '../../components/SectionTitle';
+import { profile, mailto } from '../../constants/profile';
 import { styles } from './styles';
 
 const Contact = () => (
@@ -19,7 +20,7 @@ const Contact = () => (
     <BodyButton
       text="Say Hello!"
       isALink
-      linkHref="mailto:maxi.gomez.tumini@live.com"
+      linkHref={mailto(profile.emails.live)}
     />
   </Box>
 );
