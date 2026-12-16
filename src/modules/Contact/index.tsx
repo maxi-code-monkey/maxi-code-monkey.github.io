@@ -1,16 +1,14 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import BodyButton from '../../components/BodyButton';
+import type { SectionProps } from '../../constants/sections';
 import SectionTitle from '../../components/SectionTitle';
 import { profile, mailto } from '../../constants/profile';
 import { styles } from './styles';
 
-const Contact = () => (
-  <Box sx={styles.sectionContainer} id="contact">
-    <SectionTitle
-      number="04."
-      name="And now what"
-    />
+const Contact = ({ id, number, title }: SectionProps) => (
+  <Box sx={styles.sectionContainer} id={id}>
+    <SectionTitle number={number} name={title} />
     <Typography sx={styles.message} variant="body1">
       I´m always looking to hear about new opportunities and challenges, so, my inbox is always open.
     </Typography>
