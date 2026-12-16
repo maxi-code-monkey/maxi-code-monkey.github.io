@@ -1,9 +1,9 @@
-import { Quote } from "./types";
-import FerminImg from '../../assets/img/quotes-fermin-molinuevo.jpeg';
-import MartinImg from '../../assets/img/quotes-martin-villalba.jpeg';
-import PabloImg from '../../assets/img/quotes-pablo-bonillo.jpeg';
+import { Quote } from "../components/Quotes/types";
+import FerminImg from '../assets/img/quotes-fermin-molinuevo.jpeg';
+import MartinImg from '../assets/img/quotes-martin-villalba.jpeg';
+import PabloImg from '../assets/img/quotes-pablo-bonillo.jpeg';
 
-const ReferenceQuotes: Array<Quote> = [
+const ReferralQuotes: Array<Quote> = [
   {
     name: 'Fermin Molinuevo',
     quote: [
@@ -36,4 +36,4 @@ const ReferenceQuotes: Array<Quote> = [
   },
 ];
 
-export { ReferenceQuotes };
+export { ReferralQuotes };

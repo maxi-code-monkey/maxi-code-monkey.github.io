@@ -14,53 +14,47 @@ const QuoteList = ({
 }: QuoteListProps) => {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
-  const selectPrevIndex = () => {
-    const newIndex = selectedIndex === 0 ? quotes.length - 1 : selectedIndex - 1;
-    setSelectedIndex(newIndex);
-  };
+  const count = quotes.length;
+  const current = Math.min(selectedIndex, Math.max(count - 1, 0));
+  const selectPrevIndex = () => setSelectedIndex((current - 1 + count) % count);
+  const selectNextIndex = () => setSelectedIndex((current + 1) % count);
 
-  const selectNextIndex = () => {
-    const newIndex = selectedIndex === quotes.length - 1 ? 0 : selectedIndex + 1;
-    setSelectedIndex(newIndex);
-  };
-
-  const renderBullets = () => {
-    if (quotes.length === 0) return null;
-
-    return (
-      <Box sx={styles.bulletsContainer}>
-        {quotes.map((q, index) => {
-          return (
-            <Box sx={styles.bullet} className={`${selectedIndex === index ? 'selected' : ''}`}>
-              <CircleIcon sx={{ height: 12 }} onClick={() => setSelectedIndex(index)} />
-            </Box>
-          );
-        })}
-      </Box>
-    )
-  }
+  const quote = quotes[current];
 
   return (
     <Box id='quotes-list-container' sx={styles.quotesListContainer}>
-      {quotes.map((quote, index) => {
-        return (
-          <Box
-            className={`${selectedIndex === index ? 'visible-quote' : 'invisible-quote'}`}
-            sx={styles.selectedQuote}
-          >
-            <Quote {...quote} />
+      {quote && (
+        <Box className='visible-quote' sx={styles.selectedQuote}>
+          <Quote {...quote} />
+        </Box>
+      )}
+      {count > 1 && (
+        <>
+          <Box sx={styles.buttonsContainer}>
+            <Box role='button' tabIndex={0} aria-label='Previous quote' onClick={selectPrevIndex}>
+              <ArrowBackIcon />
+            </Box>
+            <Box role='button' tabIndex={0} aria-label='Next quote' onClick={selectNextIndex}>
+              <ArrowForwardIcon />
+            </Box>
           </Box>
-        );
-      })}
-      {quotes.length > 1 && (<Box sx={styles.buttonsContainer}>
-        <Box onClick={selectPrevIndex}>
-          <ArrowBackIcon />
-        </Box>
-        <Box onClick={selectNextIndex}>
-          <ArrowForwardIcon />
-        </Box>
-      </Box>)}
-      {renderBullets()}
+          <Box sx={styles.bulletsContainer}>
+            {quotes.map((q, index) => (
+              <Box
+                key={`${q.name}-${index}`}
+                role='button'
+                tabIndex={0}
+                aria-label={`Show quote ${index + 1}`}
+                sx={styles.bullet}
+                className={index === current ? 'selected' : ''}
+                onClick={() => setSelectedIndex(index)}
+              >
+                <CircleIcon sx={{ height: 12 }} />
+              </Box>
+            ))}
+          </Box>
+        </>
+      )}
     </Box>
   );
 }
