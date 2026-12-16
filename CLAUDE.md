@@ -20,7 +20,7 @@ ESLint config lives in `eslintrc.js` (no leading dot, so ESLint may not pick it 
 
 - `src/components/TwoColumns` is the real page layout: `MainInfo` in the left column; `About`, `Referrals`, `Experience`, `Contact` stacked in the right column. To add or reorder a page section, edit this file.
 - `src/modules/*` are the page sections; `src/components/*` are reusable building blocks they use (`SectionTitle`, `ExperienceCard`, `Quotes`, `Pill`, etc.).
-- Content is data, not markup: work history is in `src/constants/work-experiences.ts` (typed by `ExperienceCardProps`), referral quotes in `src/components/Quotes/quotes.tsx` (images in `src/assets/img`). The CV PDF is `src/assets/pdf/Maximiliano_Gomez.pdf` (PDF imports are typed by `@types/pdf/index.d.ts`).
+- Content is data, not markup: work history is in `src/constants/work-experiences.ts` (typed by `ExperienceCardProps`), referral quotes in `src/constants/quotes.ts` (images in `src/assets/img`). The CV PDF is `src/assets/pdf/Maximiliano_Gomez.pdf` (PDF imports are typed by `@types/pdf/index.d.ts`).
 - Scroll-to-top: `components/ScrollToTop` wraps the lower sections; it shows its button while the wrapped content is visible (IntersectionObserver) and scrolls the nearest scrollable ancestor to the top.
 
 ## Styling conventions
