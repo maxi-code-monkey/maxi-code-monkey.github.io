@@ -1,5 +1,7 @@
 import { SxProps, Theme } from '@mui/material';
 
+import { fadeInUp } from '../../utils/animations';
+
 type Key = 'cardContainer' | 'years' | 'position' | 'descParagraph' | 'pillsContainer' | 'rightColumn' | 'cardContainerWithPointer';
 
 const defaultCardStyling: SxProps<Theme> = (theme: Theme) => ({
@@ -8,13 +10,32 @@ const defaultCardStyling: SxProps<Theme> = (theme: Theme) => ({
   display: 'flex',
   flexDirection: 'column',
   padding: '1.5rem',
-  transition: `${theme.transitions.create(['transform'], {
+  border: '1px solid transparent',
+  // Hidden until the card scrolls into view; `.visible` plays the staggered entrance.
+  opacity: 0,
+  pointerEvents: 'none',
+  '@media print': { opacity: 1, pointerEvents: 'auto' },
+  '&.visible': {
+    pointerEvents: 'auto',
+    ...fadeInUp,
+    animationDelay: 'var(--entrance-delay, 0ms)',
+    opacity: 1,
+  },
+  transition: theme.transitions.create(['transform', 'box-shadow', 'border-color'], {
     duration: theme.transitions.duration.standard,
-  })}`,
+  }),
   '&:hover': {
-    border: `0.5px solid ${theme.palette.text.secondary}`,
-    transform: { xs: 'scale(1.2)', lg: 'scale(1.1)' },
-  }
+    borderColor: theme.palette.text.secondary,
+    transform: 'translateY(-2px)',
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
+  },
+  '@media (prefers-reduced-motion: reduce)': {
+    transition: 'none',
+    '&:hover': {
+      borderColor: theme.palette.text.secondary,
+      transform: 'none',
+    },
+  },
 });
 
 export const styles: Record<Key, SxProps<Theme>> = {

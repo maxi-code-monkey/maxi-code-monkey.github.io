@@ -6,4 +6,6 @@ export interface ExperienceCardProps {
   description: Array<string>;
   stack: Array<string>;
   url?: string;
+  // Position in the list, used to stagger the entrance animation.
+  index?: number;
 }
