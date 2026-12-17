@@ -31,3 +31,11 @@ export const fadeInUp = {
     animation: 'none',
   },
 };
+
+const STAGGER_STEP_MS = 120;
+const STAGGER_MAX_STEPS = 3;
+
+// Delay for the nth item of a staggered list. Capped so items further down the list
+// don't wait noticeably once they scroll into view.
+export const staggerDelay = (index: number) =>
+  `${Math.min(index, STAGGER_MAX_STEPS) * STAGGER_STEP_MS}ms`;

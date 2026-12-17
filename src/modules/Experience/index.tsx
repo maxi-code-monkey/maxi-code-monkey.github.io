@@ -16,7 +16,7 @@ const WorkExperience = ({ id, number, title }: SectionProps) => {
       <SectionTitle number={number} name={title} />
       <Box className='text-container' sx={styles.experienceContainer}>
         {WorkExperiences.map((experience: ExperienceCardProps, index: number) => (
-          <ExperienceCard {...experience} />
+          <ExperienceCard key={`${experience.employer}-${experience.fromYear}-${experience.position}`} index={index} {...experience} />
         ))}
       </Box>
     </Box>
