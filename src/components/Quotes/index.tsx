@@ -26,15 +26,22 @@ const QuoteList = ({ quotes }: QuoteListProps) => {
             aria-selected={index === current}
             sx={styles.tab}
             onClick={() => setSelectedIndex(index)}
-            onKeyDown={(e) => e.key === 'Enter' && setSelectedIndex(index)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelectedIndex(index);
+              }
+            }}
           >
             <Avatar src={q.image} sx={styles.avatar} />
           </Box>
         ))}
       </Box>
-      <Typography variant="h3" sx={styles.lead}>
-        {lead}
-      </Typography>
+      {lead && (
+        <Typography variant="h3" component="p" sx={styles.lead}>
+          {lead}
+        </Typography>
+      )}
       {rest.map((paragraph, index) => (
         <Typography key={`paragraph-${index}`} variant="body1" sx={styles.paragraph}>
           {paragraph}

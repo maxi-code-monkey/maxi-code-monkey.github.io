@@ -49,6 +49,13 @@ describe('QuoteList', () => {
     expect(visibleNames()).toEqual(['Bob']);
   });
 
+  it('Space on a focused tab selects it', () => {
+    render(<QuoteList quotes={quotes} />);
+    screen.getByRole('tab', { name: 'Cy' }).focus();
+    userEvent.keyboard(' ');
+    expect(visibleNames()).toEqual(['Cy']);
+  });
+
   it('shows the position and links the name to LinkedIn', () => {
     render(<QuoteList quotes={quotes} />);
     expect(screen.getByText('Ann position')).toBeInTheDocument();
