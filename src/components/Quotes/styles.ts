@@ -1,114 +1,76 @@
 import { SxProps, Theme } from '@mui/material';
 
-type Key = 'quotesListContainer' | 'quote' | 'selectedQuote' | 'bulletsContainer' | 'bullet' | 'buttonsContainer' | 'avatar'; 
+type Key =
+  | 'container'
+  | 'tabs'
+  | 'tab'
+  | 'avatar'
+  | 'lead'
+  | 'paragraph'
+  | 'footer'
+  | 'nameLink'
+  | 'name'
+  | 'position';
+
+const quoteMark = (theme: Theme) => ({
+  display: 'inline-block',
+  width: '1.5rem',
+  height: '1rem',
+  verticalAlign: 'top',
+  color: theme.palette.text.disabled,
+  fontSize: '3rem',
+  lineHeight: 1,
+});
 
 export const styles: Record<Key, SxProps<Theme>> = {
-  quotesListContainer: () => ({
-    height: { xs: '600px', sm: '450px', md: '650px', lg: '600px', xl: '450px' },
+  container: {
     display: 'flex',
-    flexDirection: 'row',
+    flexDirection: 'column',
+    gap: '2rem',
     width: '100%',
-    position: 'relative',
-  }),
-  quote: (theme) => ({
+  },
+  tabs: {
     display: 'flex',
-    flexDirection: 'row',
-    height: '100%',
-    justifyContent: 'center',
-
-    '.left-column': {
-      padding: { xs: 0, md: '3rem' },
-      width: '60%',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '1.5rem',
-      justifyContent: 'flex-start',
-
-      ".name-caontainer": {
-        display: 'flex',
-        flexDirection: 'row',
-        'a': {
-          display: 'flex',
-          cursor: 'pointer',
-        }
-      },
-      ".name": {
-        color: theme.palette.text.disabled,
-      },
-      ".quote": {
-        color: theme.palette.text.primary,
-      },
-      ".position": {
-        color: theme.palette.text.secondary,
-        textAlign: 'right'
-      },
-    },
-    '.right-column': {
-      width: '40%',
-      display: { xs: 'none', md: 'flex' },
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-  }),
-  selectedQuote: (theme) => ({
-    '&.invisible-quote': {
-      visibility: 'hidden',
-      opacity: 0,
-      transition: 'width 0s, visibility 0s, opacity 0s linear',
-      width: 0,
-    },
-    '&.visible-quote': {
-      visibility: 'visible',
-      opacity: 1,
-      width: '100%',
-      minWidth: '100%'
-    },
-    // width: { xs: '100%', md: '30%' },
-    // [theme.breakpoints.down('md')]: {
-    //   paddingBottom: '0'
-    // }
-  }),
-  buttonsContainer: (theme: Theme) => ({
-    display: 'flex',
-    flexDirection: 'row',
-    position: 'absolute',
-    marginLeft: '3rem',
-    justifyContent: 'center',
-    padding: '0.5rem',
-    bottom: '2rem',
+    flexWrap: 'wrap',
     gap: '1rem',
-
-    'svg': {
-      height: '3rem',
-      width: '3rem',
-      border: `1px solid ${theme.palette.text.secondary}`,
-      borderRadius: '50%',
-      padding: '0.25rem',
-      color: theme.palette.text.secondary,
-      cursor: 'pointer',
+  },
+  tab: (theme) => ({
+    cursor: 'pointer',
+    borderRadius: '50%',
+    padding: '3px',
+    border: `2px solid transparent`,
+    opacity: 0.5,
+    transition: 'opacity 0.2s',
+    '&:hover, &:focus-visible': { opacity: 1 },
+    '&[aria-selected="true"]': {
+      opacity: 1,
+      borderColor: theme.palette.text.disabled,
     },
   }),
-  bulletsContainer: (theme: Theme) => ({
+  avatar: { width: 64, height: 64 },
+  lead: (theme) => ({
+    color: theme.palette.text.primary,
+    fontStyle: 'italic',
+    fontWeight: 400,
+    lineHeight: 1.35,
+    '&::before': { content: '"“"', ...quoteMark(theme) },
+    '&::after': { content: '"”"', marginLeft: '0.5rem', ...quoteMark(theme) },
+  }),
+  paragraph: (theme) => ({ color: theme.palette.text.secondary }),
+  footer: {
     display: 'flex',
-    flexDirection: 'row',
-    position: 'absolute',
-    marginLeft: '40%',
-    justifyContent: 'center',
-    padding: '1rem',
-    bottom: '2rem',
-    color: theme.palette.text.secondary,
-    [theme.breakpoints.down('lg')]: {
-      display: 'none',
-    }
+    flexDirection: { xs: 'column', sm: 'row' },
+    alignItems: { xs: 'flex-start', sm: 'center' },
+    gap: { xs: '0.25rem', sm: '0.75rem' },
+  },
+  nameLink: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.4rem',
+  },
+  name: (theme) => ({
+    color: theme.palette.text.disabled,
+    fontSize: '1.2rem',
   }),
-  bullet: (theme: Theme) => ({
-    cursor: 'pointer',
-    '&.selected': {
-      color: theme.palette.text.disabled
-    }
-  }),
-  avatar: () => ({
-    height: '250px',
-    width: '250px'
-  }),
+  position: (theme) => ({ color: theme.palette.text.secondary }),
 };

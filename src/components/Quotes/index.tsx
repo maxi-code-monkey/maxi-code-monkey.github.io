@@ -1,62 +1,65 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
+import { Avatar, Box, Link, Typography } from '@mui/material';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
-import { Box } from "@mui/material";
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import CircleIcon from '@mui/icons-material/Circle';
+import { QuoteListProps } from './types';
+import { styles } from './styles';
 
-import { QuoteListProps } from "./types";
-import Quote from "./Quote";
-import { styles } from "./styles";
-
-const QuoteList = ({
-  quotes
-}: QuoteListProps) => {
+const QuoteList = ({ quotes }: QuoteListProps) => {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
-  const count = quotes.length;
-  const current = Math.min(selectedIndex, Math.max(count - 1, 0));
-  const selectPrevIndex = () => setSelectedIndex((current - 1 + count) % count);
-  const selectNextIndex = () => setSelectedIndex((current + 1) % count);
+  const current = Math.min(selectedIndex, Math.max(quotes.length - 1, 0));
+  const selected = quotes[current];
+  if (!selected) return null;
 
-  const quote = quotes[current];
+  const [lead, ...rest] = selected.quote;
 
   return (
-    <Box id='quotes-list-container' sx={styles.quotesListContainer}>
-      {quote && (
-        <Box className='visible-quote' sx={styles.selectedQuote}>
-          <Quote {...quote} />
-        </Box>
-      )}
-      {count > 1 && (
-        <>
-          <Box sx={styles.buttonsContainer}>
-            <Box role='button' tabIndex={0} aria-label='Previous quote' onClick={selectPrevIndex}>
-              <ArrowBackIcon />
-            </Box>
-            <Box role='button' tabIndex={0} aria-label='Next quote' onClick={selectNextIndex}>
-              <ArrowForwardIcon />
-            </Box>
+    <Box id="quotes-list-container" sx={styles.container}>
+      <Box role="tablist" sx={styles.tabs}>
+        {quotes.map((q, index) => (
+          <Box
+            key={`${q.name}-${index}`}
+            role="tab"
+            tabIndex={0}
+            aria-label={q.name}
+            aria-selected={index === current}
+            sx={styles.tab}
+            onClick={() => setSelectedIndex(index)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelectedIndex(index);
+              }
+            }}
+          >
+            <Avatar src={q.image} sx={styles.avatar} />
           </Box>
-          <Box sx={styles.bulletsContainer}>
-            {quotes.map((q, index) => (
-              <Box
-                key={`${q.name}-${index}`}
-                role='button'
-                tabIndex={0}
-                aria-label={`Show quote ${index + 1}`}
-                sx={styles.bullet}
-                className={index === current ? 'selected' : ''}
-                onClick={() => setSelectedIndex(index)}
-              >
-                <CircleIcon sx={{ height: 12 }} />
-              </Box>
-            ))}
-          </Box>
-        </>
+        ))}
+      </Box>
+      {lead && (
+        <Typography variant="h3" component="p" sx={styles.lead}>
+          {lead}
+        </Typography>
       )}
+      {rest.map((paragraph, index) => (
+        <Typography key={`paragraph-${index}`} variant="body1" sx={styles.paragraph}>
+          {paragraph}
+        </Typography>
+      ))}
+      <Box sx={styles.footer}>
+        <Link href={selected.linkedinProfileUrl} target="_blank" sx={styles.nameLink}>
+          <Typography variant="h2" sx={styles.name}>
+            {selected.name}
+          </Typography>
+          <LinkedInIcon fontSize="small" />
+        </Link>
+        <Typography variant="body2" sx={styles.position}>
+          {selected.position}
+        </Typography>
+      </Box>
     </Box>
   );
-}
+};
 
 export default QuoteList;

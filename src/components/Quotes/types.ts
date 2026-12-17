@@ -6,8 +6,6 @@ export interface Quote {
   image: string;
 };
 
-export interface QuoteProps extends Quote {};
-
 export interface QuoteListProps {
   quotes: Array<Quote>;
 };
