@@ -16,14 +16,18 @@ const openRoles = () =>
     .map((button) => button.textContent);
 
 describe('WorkExperience', () => {
-  it('starts with only the most recent role open', () => {
+  it('starts with every role closed', () => {
     renderSection();
-    expect(openRoles()).toEqual([expect.stringContaining('Arionkoder')]);
+    expect(openRoles()).toEqual([]);
+    expect(screen.queryByRole('link', { name: /^Visit/ })).not.toBeInTheDocument();
   });
 
   it('opens one role at a time and closes it on a second click', () => {
     renderSection();
     const equinox = screen.getByRole('button', { name: /Equinox/ });
+
+    userEvent.click(screen.getByRole('button', { name: /DevBase/ }));
+    expect(openRoles()).toEqual([expect.stringContaining('DevBase')]);
 
     userEvent.click(equinox);
     expect(openRoles()).toEqual([expect.stringContaining('Equinox')]);
@@ -34,6 +38,7 @@ describe('WorkExperience', () => {
 
   it('links the open role to its site and says it opens in a new tab', () => {
     renderSection();
+    userEvent.click(screen.getByRole('button', { name: /Arionkoder/ }));
     const link = screen.getByRole('link', { name: 'Visit Arionkoder (opens in a new tab)' });
     expect(link).toHaveAttribute('href', 'https://www.arionkoder.com/');
     expect(link).toHaveAttribute('target', '_blank');

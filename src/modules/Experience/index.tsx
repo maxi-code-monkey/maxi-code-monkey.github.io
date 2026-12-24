@@ -9,8 +9,8 @@ import ExperienceCard from '../../components/ExperienceCard';
 import { styles } from './styles';
 
 const WorkExperience = ({ id, number, title }: SectionProps) => {
-  // One role open at a time, starting with the most recent; null when all are closed.
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  // One role open at a time; null when all are closed, which is how the section starts.
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <Box sx={styles.sectionContainer} id={id}>
