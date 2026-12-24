@@ -9,7 +9,7 @@ export interface Profile {
 
 export const profile: Profile = {
   name: 'Maxi Gomez',
-  roleTitle: 'Senior Frontend Engineer',
+  roleTitle: 'Senior Web Developer',
   emails: {
     live: 'maxi.gomez.tumini@live.com',
     gmail: 'maxi.gomez.tumini@gmail.com',
