@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 
 import type { AppTheme, PersonalProject } from '../../constants/personal-projects';
-import { useHistoryStep } from '../../utils/useHistoryStep';
+import { useBackToClose } from '../../utils/useBackToClose';
 import AppThemeSwitch from '../AppThemeSwitch';
 import BodyButton from '../BodyButton';
 import CaseStudy from '../CaseStudy';
@@ -20,7 +20,7 @@ const ProjectPoster = ({ project }: Props) => {
   const { name, summary, url, screens, posterScreen } = project;
   const nameId = useId();
   const [appTheme, setAppTheme] = useState<AppTheme>('night');
-  const [isOpen, open, close] = useHistoryStep();
+  const [isOpen, open, close] = useBackToClose();
 
   const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
     // Safari doesn't focus a clicked button, and closing returns focus to whatever had it.

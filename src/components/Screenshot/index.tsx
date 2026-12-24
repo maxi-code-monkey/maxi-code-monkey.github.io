@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
-import type { AppTheme, ProjectScreen } from '../../constants/personal-projects';
+import { APP_THEME_LABELS, AppTheme, ProjectScreen } from '../../constants/personal-projects';
 
 import { styles } from './styles';
 
@@ -15,7 +15,7 @@ const Screenshot = ({ screen, appTheme }: Props) => (
   <Box
     component="img"
     src={screen[appTheme]}
-    alt={`${screen.alt} (${appTheme === 'night' ? 'Night' : 'Day'} theme)`}
+    alt={`${screen.alt} (${APP_THEME_LABELS[appTheme]} theme)`}
     sx={styles.image}
   />
 );

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * Opening adds a history step without changing the address, and closing removes it.
  * Going forward to that step again, or reloading on it, leaves it closed.
  */
-export const useHistoryStep = () => {
+export const useBackToClose = () => {
   const [isOpen, setIsOpen] = useState(false);
   // Up to date between renders: a second close must not go back again and leave the page.
   const hasStep = useRef(false);

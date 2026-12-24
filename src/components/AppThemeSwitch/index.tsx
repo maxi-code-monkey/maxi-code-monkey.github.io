@@ -1,14 +1,11 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
-import type { AppTheme } from '../../constants/personal-projects';
+import { APP_THEME_LABELS, AppTheme } from '../../constants/personal-projects';
 
 import { styles } from './styles';
 
-const OPTIONS: { value: AppTheme; label: string }[] = [
-  { value: 'night', label: 'Night' },
-  { value: 'day', label: 'Day' },
-];
+const OPTIONS: AppTheme[] = ['night', 'day'];
 
 interface Props {
   value: AppTheme;
@@ -20,14 +17,14 @@ const AppThemeSwitch = ({ value, onChange }: Props) => (
   <Box role="group" aria-label="Screenshot theme" sx={styles.group}>
     {OPTIONS.map((option) => (
       <Box
-        key={option.value}
+        key={option}
         component="button"
         type="button"
-        aria-pressed={option.value === value}
-        onClick={() => onChange(option.value)}
+        aria-pressed={option === value}
+        onClick={() => onChange(option)}
         sx={styles.option}
       >
-        {option.label}
+        {APP_THEME_LABELS[option]}
       </Box>
     ))}
   </Box>

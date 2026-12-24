@@ -13,6 +13,8 @@ import SecretSantaDiagram from '../components/SecretSantaDiagram';
 /** Which of the project's own looks its screenshots show. */
 export type AppTheme = 'night' | 'day';
 
+export const APP_THEME_LABELS: Record<AppTheme, string> = { night: 'Night', day: 'Day' };
+
 export interface ProjectScreen {
   label: string;
   /** Describes the screen, without naming the theme. */
