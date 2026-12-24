@@ -10,26 +10,35 @@ Personal portfolio site (single page) built with Create React App + TypeScript, 
 
 Both `package-lock.json` and `yarn.lock` are committed; npm is what the README uses.
 
-- `npm run lint`: `tsc --noEmit` type check, then ESLint over `src`
-- `npm run lint:fix` / `npm run format`: ESLint autofix / Prettier write
-- `npm test`: Jest via react-scripts (watch mode). There are currently no test files; run a single test with `npm test -- -t "<name>"` or `npm test -- path/to/file`, and add `--watchAll=false` for a one-shot run.
+- `npm start`: dev server on http://localhost:3000; `npm run build` outputs to `build/`
+- `npm run lint`: `tsc --noEmit` over all of `src`, then ESLint. The ESLint glob is unquoted, so the shell expands it and only files exactly one directory below `src` are linted (`src/utils/*`, not `src/components/*/*`). For full coverage run `npx eslint 'src/**/*.{ts,tsx}'`. `npm run format` (Prettier) has the same limitation.
+- `npm test`: Jest via react-scripts (watch mode). One-shot: `npm test -- --watchAll=false`; single file or test: `npm test -- --watchAll=false src/components/Quotes` or `-t "<name>"`.
+- `npm run deploy`: builds and pushes `build/` to the `gh-pages` branch, which is the live site. Merging does not deploy; there is no CI.
 
-ESLint config lives in `eslintrc.js` (no leading dot, so ESLint may not pick it up automatically; CRA's built-in `react-app` config in `package.json` is what runs during `npm start`/`build`). It extends airbnb-typescript + prettier.
+The Husky pre-commit hook runs lint and the full test suite.
+
+ESLint uses the `react-app` config in `package.json`. `eslintrc.js` (airbnb-typescript + prettier) has no leading dot, so it is not loaded.
+
+## Branches
+
+`master` is the default branch and the base for PRs. `main` is a stale leftover; don't branch from it or target it, even if local `origin/HEAD` points there.
 
 ## Architecture
 
+- `src/App.tsx` composes the shell: `withScopedCss` (MUI `ScopedCssBaseline`) > `AppContext` (theme provider only) > `ErrorBoundary` > `TwoColumns`.
 - `src/constants/sections.ts` is the ordered declaration of the right-column sections (`About`, `Referrals`, `Experience`, `Contact`). To add or reorder a section, edit that array only: displayed numbers (01, 02, ...) come from array position, and each entry sets the anchor `id`, title, optional wrapper `className` (the About entry keeps `about-container`) and whether it sits in the scroll-to-top region (`scrollToTop`; those entries must be adjacent). Section modules receive `id`, `number` and `title` as props and don't hard-code them.
 - `src/components/TwoColumns` is the page layout: `MainInfo` in the left column, and it iterates the sections declaration in the right column.
 - `src/modules/*` are the page sections; `src/components/*` are reusable building blocks they use (`SectionTitle`, `ExperienceCard`, `Quotes`, `Pill`, etc.).
 - Content is data, not markup: work history is in `src/constants/work-experiences.ts` (typed by `ExperienceCardProps`), referral quotes in `src/constants/quotes.ts` (images in `src/assets/img`). The CV PDF is `src/assets/pdf/Maximiliano_Gomez.pdf` (PDF imports are typed by `@types/pdf/index.d.ts`).
 - Profile facts (name, role title, emails, social/calendar links, career start years) live in `src/constants/profile.ts`; years of experience are derived there (`yearsSince`). `MainInfo`, `Hero`, `About` and `Contact` read from it, so change these facts only in that module. Past job titles in `work-experiences.ts` are history, not profile.
+- `src/App.test.tsx` is the page-level test and asserts real content: section titles, order and numbers, role title, email links, years-of-experience copy. Changing sections or profile facts usually means updating it. Component tests sit next to their component.
 - Scroll-to-top: `components/ScrollToTop` wraps the lower sections; it shows its button while the wrapped content is visible (IntersectionObserver) and scrolls the nearest scrollable ancestor to the top.
 
 ## Styling conventions
 
 - Each component/module has a `styles.ts` exporting `styles: Record<Key, SxProps<Theme>>`, consumed via `sx={styles.foo}`. Style entries are often functions of `theme`.
 - Theme (dark palette, colors, typography overrides for h1–h3/body1) is in `src/utils/theme.ts`; use `theme.palette.text.*` etc. rather than hard-coded colors.
-- Entrance animations are shared from `src/utils/animations.ts` (`fadeInUp`, spread into a style object); they respect `prefers-reduced-motion`.
+- Entrance animations are shared from `src/utils/animations.ts` (`fadeInUp`, spread into a style object); they respect `prefers-reduced-motion`. For scroll-triggered entrances, combine it with `useInView` (`src/utils/useInView.ts`, fires once) and `staggerDelay`, as `ExperienceCard` does. jsdom has no `IntersectionObserver`: `useInView` then starts visible, and tests of observer behaviour must mock it (see `ScrollToTop.test.tsx`).
 
 ## Agent skills
 
