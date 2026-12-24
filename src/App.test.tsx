@@ -48,7 +48,7 @@ describe("App", () => {
   it("uses one role title across sections", () => {
     render(<App />);
 
-    expect(screen.getAllByText(/Senior Frontend Engineer/)).toHaveLength(2);
+    expect(screen.getAllByText(/Senior Web Developer/)).toHaveLength(2);
   });
 
   it("points every email link at the profile addresses", () => {
