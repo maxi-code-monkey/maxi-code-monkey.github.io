@@ -1,9 +1,14 @@
 import { SxProps, Theme } from '@mui/material';
 
+import { CONTENT_PADDING_X } from '../../constants/layout';
+
 type Key = 'container' | 'link';
 
 // Phones in landscape: the bar must not take the height the compact header frees.
 const SHORT_SCREEN = '@media (max-height: 480px)';
+
+// One line of text, still tall enough to tap.
+const slim = { justifyContent: 'center', minHeight: '2.75rem', padding: '0 0.125rem' };
 
 export const styles: Record<Key, SxProps<Theme>> = {
   container: (theme: Theme) => ({
@@ -15,7 +20,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     order: 1,
     backgroundColor: theme.palette.background.default,
     borderTop: `1px solid ${theme.palette.secondary.dark}`,
-    [theme.breakpoints.up('md')]: { display: 'none' },
+    paddingInline: { md: CONTENT_PADDING_X },
     '@media print': { display: 'none' },
   }),
   link: (theme: Theme) => ({
@@ -30,6 +35,12 @@ export const styles: Record<Key, SxProps<Theme>> = {
     lineHeight: 1.15,
     textAlign: 'center',
     textDecoration: 'none',
+    [theme.breakpoints.up('md')]: {
+      ...slim,
+      flexDirection: 'row',
+      gap: '0.5rem',
+      whiteSpace: 'nowrap',
+    },
     '&:hover': { color: theme.palette.text.primary },
     '&[aria-current]': {
       color: theme.palette.text.disabled,
@@ -40,9 +51,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
       outlineOffset: '-2px',
     },
     [SHORT_SCREEN]: {
-      justifyContent: 'center',
-      minHeight: '2.75rem',
-      padding: '0 0.125rem',
+      ...slim,
       '& .icon': { display: 'none' },
     },
   }),

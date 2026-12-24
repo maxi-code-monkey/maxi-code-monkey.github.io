@@ -4,7 +4,8 @@ import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import TwoColumns from ".";
+import PageLayout from ".";
+import { profile } from "../../constants/profile";
 import { sections } from "../../constants/sections";
 
 const numberIn = (container: HTMLElement, id: string) =>
@@ -13,8 +14,8 @@ const numberIn = (container: HTMLElement, id: string) =>
     .textContent;
 
 const setup = (props = {}) => {
-  const { container } = render(<TwoColumns {...props} />);
-  const scroller = container.querySelector(".right-column") as HTMLElement;
+  const { container } = render(<PageLayout {...props} />);
+  const scroller = screen.getByRole("main");
   const scrollTo = jest.fn();
   scroller.scrollTo = scrollTo;
   const scroll = (top: number) => {
@@ -36,7 +37,7 @@ const layOut = (scroller: HTMLElement) => {
 };
 
 const header = (container: HTMLElement) =>
-  container.querySelector(".main-info-container");
+  container.querySelector(".header-container");
 
 const sectionLinks = () =>
   within(screen.getByRole("navigation", { name: "Sections" })).getAllByRole("link");
@@ -46,12 +47,12 @@ const currentLinks = () =>
     .filter((link) => link.hasAttribute("aria-current"))
     .map((link) => link.textContent);
 
-describe("TwoColumns", () => {
+describe("PageLayout", () => {
   it("numbers sections by their position in the declaration", () => {
     const [about, referrals, ...rest] = sections;
 
     const { container } = render(
-      <TwoColumns sections={[referrals, about, ...rest]} />
+      <PageLayout sections={[referrals, about, ...rest]} />
     );
 
     expect(numberIn(container, "work-referrals")).toBe("01.");
@@ -61,11 +62,49 @@ describe("TwoColumns", () => {
   });
 
   it("keeps the about wrapper hook around the About section", () => {
-    const { container } = render(<TwoColumns />);
+    const { container } = render(<PageLayout />);
 
     expect(
       container.querySelector(".about-container #about")
     ).toBeInTheDocument();
+  });
+
+  describe("landmarks", () => {
+    it("has the name, role title and social links in the banner", () => {
+      setup();
+      const banner = within(screen.getByRole("banner"));
+      expect(banner.getByRole("heading", { name: profile.name })).toBeInTheDocument();
+      expect(banner.getByRole("heading", { name: profile.roleTitle })).toBeInTheDocument();
+      expect(
+        banner.getAllByRole("link").map((link) => link.getAttribute("aria-label"))
+      ).toEqual(["GitHub", "LinkedIn", "Email (Outlook)", "Email (Gmail)"]);
+    });
+
+    it("has every section in the main landmark, in the declared order", () => {
+      const { scroller } = setup();
+      const titles = sections.map(({ title }) => title);
+      expect(
+        within(scroller)
+          .getAllByRole("heading")
+          .map((heading) => heading.textContent)
+          .filter((text) => titles.includes(text as string))
+      ).toEqual(titles);
+    });
+
+    it("orders the banner, the section links and the main landmark, none inside another", () => {
+      setup();
+      const ordered = [
+        screen.getByRole("banner"),
+        screen.getByRole("navigation", { name: "Sections" }),
+        screen.getByRole("main"),
+      ];
+      ordered.slice(1).forEach((landmark, i) => {
+        // Exactly "following": a nested element would also be "contained by".
+        expect(ordered[i].compareDocumentPosition(landmark)).toBe(
+          Node.DOCUMENT_POSITION_FOLLOWING
+        );
+      });
+    });
   });
 
   describe("header", () => {
@@ -152,6 +191,53 @@ describe("TwoColumns", () => {
       // "And now what" is still 400px down, below the upper third, but nothing follows it.
       scroll(2600);
       expect(currentLinks()).toEqual(["And now what"]);
+    });
+
+    describe("after following a link", () => {
+      const followToPageEnd = () => {
+        const page = setup();
+        layOut(page.scroller);
+        userEvent.click(screen.getByRole("link", { name: "Work Experience" }));
+        // The page ends before the title reaches the top.
+        page.scroll(2600);
+        return page;
+      };
+
+      it("keeps that section marked at the end of the page", () => {
+        followToPageEnd();
+        expect(currentLinks()).toEqual(["Work Experience"]);
+      });
+
+      it.each([
+        ["the wheel", (scroller: HTMLElement) => fireEvent.wheel(scroller)],
+        ["touch", (scroller: HTMLElement) => fireEvent.touchMove(scroller)],
+        ["the keyboard", (scroller: HTMLElement) => fireEvent.keyDown(scroller, { key: "PageUp" })],
+        ["the scrollbar", (scroller: HTMLElement) => fireEvent.mouseDown(scroller)],
+      ])("marks the section being read once the visitor scrolls with %s", (_, input) => {
+        const { scroller, scroll } = followToPageEnd();
+        input(scroller);
+        expect(currentLinks()).toEqual(["Work Experience"]);
+        scroll(900);
+        expect(currentLinks()).toEqual(["Work Referrals"]);
+      });
+
+      it("keeps it marked when opening a role moves the page", () => {
+        const { scroller, scroll } = followToPageEnd();
+        userEvent.click(within(scroller).getByRole("button", { name: /DevBase/ }));
+        scroll(2599);
+        expect(currentLinks()).toEqual(["Work Experience"]);
+      });
+
+      it.each(["{Enter}", "{space}"])("keeps it marked when a role is opened with Tab and %s", (key) => {
+        const { scroller, scroll } = followToPageEnd();
+        userEvent.tab();
+        const role = within(scroller).getByRole("button", { name: /Arionkoder/ });
+        expect(role).toHaveFocus();
+        userEvent.keyboard(key);
+        expect(role).toHaveAttribute("aria-expanded", "true");
+        scroll(2599);
+        expect(currentLinks()).toEqual(["Work Experience"]);
+      });
     });
   });
 });

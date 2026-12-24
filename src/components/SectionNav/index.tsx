@@ -12,7 +12,7 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-/** Bottom bar with a link to every section, for the widths where the layout stacks. */
+/** Bottom bar with a link to every section. */
 const SectionNav = ({ sections, currentId, onSelect }: Props) => {
   const handleClick = (event: React.MouseEvent, id: string) => {
     // Leave "open in a new tab" and similar to the browser.

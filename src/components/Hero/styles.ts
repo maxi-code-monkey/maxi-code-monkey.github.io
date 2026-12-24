@@ -11,7 +11,9 @@ export const styles: Record<Key, SxProps<Theme>> = {
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'flex-start',
-    maxWidth: '1000px',
+    // From `md` up, flush with the section's title and text.
+    maxWidth: { xs: '1000px', md: 'none' },
+    paddingInline: { md: 0 },
     margin: '0 auto',
     paddingBlockStart: { xs: '50px' }
   },
