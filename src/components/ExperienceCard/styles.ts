@@ -17,11 +17,7 @@ type Key =
   | 'panelContent'
   | 'description'
   | 'paragraph'
-  | 'link'
-  | 'linkIcon'
-  | 'stack'
-  | 'stackLabel'
-  | 'stackItems';
+  | 'link';
 
 const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -129,21 +125,5 @@ export const styles: Record<Key, SxProps<Theme>> = {
     fontSize: '1.0625rem',
     lineHeight: 1.6,
   }),
-  link: (theme: Theme) => ({
-    alignSelf: 'flex-start',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '0.25rem',
-    marginTop: '0.5rem',
-    color: theme.palette.text.disabled,
-    textUnderlineOffset: '4px',
-  }),
-  linkIcon: { fontSize: '1.125rem' },
-  stack: { margin: 0, display: 'flex', flexDirection: 'column', gap: '1.25rem' },
-  stackLabel: (theme: Theme) => ({
-    color: theme.palette.text.secondary,
-    fontSize: '0.875rem',
-    marginBottom: '0.5rem',
-  }),
-  stackItems: { margin: 0, display: 'flex', flexWrap: 'wrap', gap: '0.5rem' },
+  link: { marginTop: '0.5rem' },
 };

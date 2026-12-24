@@ -12,6 +12,10 @@ interface Props {
   download?: string;
   /** Accessible name, when the text alone doesn't say what will happen. */
   ariaLabel?: string;
+  /** Id of the element that describes it, when several buttons share a text. */
+  ariaDescribedBy?: string;
+  /** For the button. A link only follows its address. */
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   /** Shown after the text. */
   icon?: React.ReactNode;
   buttonVariant?: 'outlined' | 'contained';
@@ -23,12 +27,15 @@ const BodyButton = ({
   href,
   download,
   ariaLabel,
+  ariaDescribedBy,
+  onClick,
   icon,
   buttonVariant = 'outlined',
   size = 'BIG',
 }: Props) => {
   const look = {
     'aria-label': ariaLabel,
+    'aria-describedby': ariaDescribedBy,
     color: 'secondary',
     disableElevation: true,
     endIcon: icon,
@@ -36,7 +43,13 @@ const BodyButton = ({
     variant: buttonVariant,
   } as const;
 
-  if (!href) return <Button {...look}>{text}</Button>;
+  if (!href) {
+    return (
+      <Button {...look} onClick={onClick}>
+        {text}
+      </Button>
+    );
+  }
 
   // An email link in a new tab would leave an empty tab behind, and a download needs none.
   const opensNewTab = !download && !href.startsWith('mailto:');

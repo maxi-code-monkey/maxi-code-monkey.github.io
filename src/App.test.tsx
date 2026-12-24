@@ -1,7 +1,8 @@
 /* Section wrappers expose only an id (no landmark role), so these tests query by it. */
 /* eslint-disable testing-library/no-node-access, testing-library/no-container */
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import App from "./App";
 
 const expectPlainLink = (link: HTMLElement) => {
@@ -13,27 +14,32 @@ const expectPlainLink = (link: HTMLElement) => {
 };
 
 describe("App", () => {
-  it("renders the profile heading and the four section titles", () => {
+  it("renders the profile heading and the five section titles", () => {
     render(<App />);
 
     expect(
       screen.getByRole("heading", { name: "Maxi Gomez" })
     ).toBeInTheDocument();
-    ["About Me", "Work Referrals", "Work Experience", "And now what"].forEach(
-      (title) => {
-        expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
-      }
-    );
+    [
+      "About Me",
+      "Work Referrals",
+      "Work Experience",
+      "Personal Projects",
+      "And now what",
+    ].forEach((title) => {
+      expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+    });
   });
 
-  it("lists the sections in order, numbered 01 to 04", () => {
+  it("lists the sections in order, numbered 01 to 05", () => {
     const { container } = render(<App />);
 
     const ordered = [
       ["about", "01.", "About Me"],
       ["work-referrals", "02.", "Work Referrals"],
       ["work-experience", "03.", "Work Experience"],
-      ["contact", "04.", "And now what"],
+      ["personal-projects", "04.", "Personal Projects"],
+      ["contact", "05.", "And now what"],
     ];
     const sectionEls = ordered.map(
       ([id]) => container.querySelector(`#${id}`) as HTMLElement
@@ -157,6 +163,197 @@ describe("App", () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  describe("Personal Projects", () => {
+    it("shows the project's name and summary, and links to the live app", () => {
+      render(<App />);
+
+      const poster = within(screen.getByRole("article", { name: "Secret Santa" }));
+
+      expect(
+        poster.getByRole("heading", { name: "Secret Santa", level: 3 })
+      ).toBeInTheDocument();
+      expect(
+        poster.getByText(/^A gift exchange app for families and friends/)
+      ).toBeInTheDocument();
+      const link = poster.getByRole("link", {
+        name: "Visit Secret Santa (opens in a new tab)",
+      });
+      expect(link).toHaveAttribute("href", "https://maxi-secret-santa.vercel.app/");
+      expect(link).toHaveAttribute("target", "_blank");
+    });
+
+    const openButton = () =>
+      screen.getByRole("button", { name: "See how it's built" });
+
+    const openCaseStudy = () => {
+      userEvent.click(openButton());
+      return screen.getByRole("dialog", { name: "Secret Santa" });
+    };
+
+    const expectClosed = async () => {
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+      );
+      expect(openButton()).toHaveFocus();
+    };
+
+    it("tells which project the case study button belongs to", () => {
+      render(<App />);
+
+      expect(openButton()).toHaveAccessibleDescription("Secret Santa");
+    });
+
+    it("keeps the case study out of the page until it is opened", () => {
+      render(<App />);
+
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(screen.queryByText("A safe draw")).not.toBeInTheDocument();
+      expect(screen.queryByText("How I built it")).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("img", { name: /^A postcard inviting Juan/ })
+      ).not.toBeInTheDocument();
+    });
+
+    it("opens a case study with the whole story", () => {
+      render(<App />);
+
+      const dialog = openCaseStudy();
+      const caseStudy = within(dialog);
+
+      expect(dialog).toHaveFocus();
+      expect(caseStudy.getByText("2026")).toBeInTheDocument();
+      expect(
+        caseStudy.getByText(
+          "Built for my family's gift exchange, with 10 to 12 people."
+        )
+      ).toBeInTheDocument();
+      expect(
+        caseStudy.getByRole("link", {
+          name: "Visit Secret Santa (opens in a new tab)",
+        })
+      ).toHaveAttribute("href", "https://maxi-secret-santa.vercel.app/");
+      expect(
+        caseStudy.queryByRole("link", { name: /^Source/ })
+      ).not.toBeInTheDocument();
+      ["One way in", "A safe draw", "Domain first", "How I built it"].forEach(
+        (name) => {
+          expect(caseStudy.getByRole("heading", { name })).toBeInTheDocument();
+        }
+      );
+      expect(
+        caseStudy.getByText(/Every read and write goes through one set of services/)
+      ).toBeInTheDocument();
+      expect(
+        caseStudy.getByText(/Claude wrote much of the code with me/)
+      ).toBeInTheDocument();
+      [
+        "NextJS",
+        "ReactJS",
+        "TypeScript",
+        "Tailwind",
+        "Postgres",
+        "Supabase",
+        "Drizzle",
+        "Vitest",
+      ].forEach((tech) => {
+        // The diagram also names some of them.
+        expect(caseStudy.getAllByText(tech).length).toBeGreaterThan(0);
+      });
+      expect(
+        caseStudy.getByRole("img", {
+          name: /^Architecture: the browser calls the API/,
+        })
+      ).toBeInTheDocument();
+      expect(
+        caseStudy.getAllByRole("figure").map((figure) => figure.textContent)
+      ).toEqual(["Invitation", "New event", "Event details", "Wishlist"]);
+      expect(
+        caseStudy.getAllByRole("img", { name: /\(Night theme\)$/ })
+      ).toHaveLength(4);
+    });
+
+    it("closes with the Close button and returns focus", async () => {
+      render(<App />);
+
+      const dialog = openCaseStudy();
+      userEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+
+      await expectClosed();
+    });
+
+    it("closes with Escape and returns focus", async () => {
+      render(<App />);
+
+      openCaseStudy();
+      userEvent.keyboard("{esc}");
+
+      await expectClosed();
+    });
+
+    it("closes with the browser's Back button and returns focus", async () => {
+      render(<App />);
+      const address = window.location.href;
+
+      openCaseStudy();
+      expect(window.location.href).toBe(address);
+      window.history.back();
+
+      await expectClosed();
+    });
+
+    it("leaves no extra step behind when it is closed on the page", async () => {
+      window.history.pushState("the page", "");
+      render(<App />);
+
+      openCaseStudy();
+      expect(window.history.state).not.toBe("the page");
+      userEvent.keyboard("{esc}");
+
+      await waitFor(() => expect(window.history.state).toBe("the page"));
+      await expectClosed();
+    });
+
+    it("stays closed when the visitor goes forward", async () => {
+      window.history.pushState("the page", "");
+      render(<App />);
+      openCaseStudy();
+      window.history.back();
+      await expectClosed();
+
+      window.history.forward();
+
+      await waitFor(() => expect(window.history.state).not.toBe("the page"));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("shares the Night or Day choice between the poster and the case study", async () => {
+      render(<App />);
+      const night = screen.getByRole("button", { name: "Night" });
+      const day = screen.getByRole("button", { name: "Day" });
+      expect(night).toHaveAttribute("aria-pressed", "true");
+
+      userEvent.click(day);
+
+      expect(day).toHaveAttribute("aria-pressed", "true");
+      expect(night).toHaveAttribute("aria-pressed", "false");
+      expect(
+        screen.getByRole("img", { name: /^A wishlist .*\(Day theme\)$/ })
+      ).toBeInTheDocument();
+
+      const caseStudy = within(openCaseStudy());
+      expect(
+        caseStudy.getAllByRole("img", { name: /\(Day theme\)$/ })
+      ).toHaveLength(4);
+
+      userEvent.click(caseStudy.getByRole("button", { name: "Night" }));
+      userEvent.keyboard("{esc}");
+      await expectClosed();
+      expect(
+        screen.getByRole("img", { name: /^A wishlist .*\(Night theme\)$/ })
+      ).toBeInTheDocument();
+    });
   });
 
   it("does not render the React Query devtools", () => {

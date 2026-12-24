@@ -1,12 +1,11 @@
 import React, { useId, useLayoutEffect, useRef } from 'react';
-import { Box, Link, Typography } from '@mui/material';
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { Box, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
-import { groupStack } from '../../constants/tech-groups';
 import { staggerDelay } from '../../utils/animations';
 import { useInView } from '../../utils/useInView';
-import Pill from '../Pill';
+import NewTabLink from '../NewTabLink';
+import TechStack from '../TechStack';
 
 import { ExperienceCardProps } from './types';
 import { styles } from './styles';
@@ -73,32 +72,12 @@ const ExperienceCard = ({
                 </Typography>
               ))}
               {url && (
-                <Link
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Visit ${employer} (opens in a new tab)`}
-                  sx={styles.link}
-                >
-                  Visit {employer}
-                  <ArrowOutwardIcon sx={styles.linkIcon} />
-                </Link>
+                <Box sx={styles.link}>
+                  <NewTabLink text={`Visit ${employer}`} href={url} />
+                </Box>
               )}
             </Box>
-            <Box component="dl" sx={styles.stack}>
-              {groupStack(stack).map(({ label, items }) => (
-                <Box key={label}>
-                  <Box component="dt" sx={styles.stackLabel}>
-                    {label}
-                  </Box>
-                  <Box component="dd" sx={styles.stackItems}>
-                    {items.map((tech) => (
-                      <Pill label={tech} key={tech} />
-                    ))}
-                  </Box>
-                </Box>
-              ))}
-            </Box>
+            <TechStack stack={stack} />
           </Box>
         </Box>
       </Box>
