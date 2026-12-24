@@ -13,7 +13,7 @@ Both `package-lock.json` and `yarn.lock` are committed; npm is what the README u
 - `npm start`: dev server on http://localhost:3000; `npm run build` outputs to `build/`
 - `npm run lint`: `tsc --noEmit`, then ESLint, both over all of `src`. `npm run lint:fix` autofixes; `npm run format` runs Prettier over `src`. Keep the globs in these scripts quoted, otherwise the shell expands them and skips nested files.
 - `npm test`: Jest via react-scripts (watch mode). One-shot: `npm test -- --watchAll=false`; single file or test: `npm test -- --watchAll=false src/components/Quotes` or `-t "<name>"`.
-- `npm run deploy`: builds and pushes `build/` to the `gh-pages` branch, which is the live site. Merging does not deploy; there is no CI.
+- `npm run deploy`: builds and pushes `build/` to the `gh-pages` branch, which is the live site. `.github/workflows/deploy.yml` runs lint, tests and this script on every push to `master`, so merging a PR deploys it. CI builds treat ESLint warnings as errors.
 
 The Husky pre-commit hook runs lint and the full test suite.
 
