@@ -6,9 +6,6 @@ import { useInView } from '../../utils/useInView';
 import { STAGES } from './stages';
 import { styles } from './styles';
 
-// Enough of it on screen to follow the story.
-const VISIBLE_SHARE = 0.4;
-
 const WINDOW = { x: 4, y: 4, width: 412, height: 284, rx: 12 };
 const TITLE_BAR_DOTS = [22, 38, 54];
 const CIRCLE = { cx: 322, cy: 114, r: 46 };
@@ -26,10 +23,12 @@ const BLOCKS = [
 
 /** Decorative: an app goes from sketch to live, once, when it comes into view. */
 const LaunchIllustration = () => {
-  const [ref, isVisible] = useInView<HTMLDivElement>(VISIBLE_SHARE);
+  // Watches the labels at the bottom: once they show, a phone visitor has reached the whole
+  // picture. A share of the picture itself could be out of reach on very short screens.
+  const [labelsRef, isVisible] = useInView<HTMLDivElement>();
 
   return (
-    <Box ref={ref} className={isVisible ? 'visible' : undefined} aria-hidden="true" sx={styles.container}>
+    <Box className={isVisible ? 'visible' : undefined} aria-hidden="true" sx={styles.container}>
       <svg viewBox="0 0 420 292">
         <g className="lift" style={startAt(STAGES.Launch)}>
           <rect className="surface fade" style={startAt(STAGES.Build)} {...WINDOW} />
@@ -63,7 +62,7 @@ const LaunchIllustration = () => {
           </g>
         </g>
       </svg>
-      <Box sx={styles.stages}>
+      <Box ref={labelsRef} sx={styles.stages}>
         {Object.entries(STAGES).map(([name, start]) => (
           <Box component="span" key={name} className="stage" style={startAt(start)}>
             {name}

@@ -4,8 +4,6 @@ import type { ButtonSize } from '.';
 const base = (theme: Theme) => ({
   textTransform: 'none',
   textAlign: 'center',
-  fontWeight: 400,
-  letterSpacing: 'normal',
   // The default hover colour is the surface colour, too dark for the filled button's text.
   '&.MuiButton-contained:hover': { backgroundColor: theme.palette.secondary.light },
   // Set apart from the button, so it also shows against the filled one.
@@ -27,6 +25,8 @@ export const styles: Record<ButtonSize, SxProps<Theme>> = {
     minHeight: '3rem',
     padding: '0.5rem 1.125rem',
     fontSize: '1.125rem',
+    fontWeight: 400,
+    letterSpacing: 'normal',
     lineHeight: 1.2,
     whiteSpace: 'nowrap',
   }),

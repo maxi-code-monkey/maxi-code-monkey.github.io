@@ -4,7 +4,7 @@ import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import DownloadIcon from '@mui/icons-material/Download';
 
 import Pdf from '../../assets/pdf/Maximiliano_Gomez.pdf';
-import { profile } from '../../constants/profile';
+import { firstName, profile } from '../../constants/profile';
 import { startAt } from '../../utils/animations';
 import BodyButton from '../BodyButton';
 import LaunchIllustration from '../LaunchIllustration';
@@ -15,22 +15,29 @@ const WORD_STEP = 0.05;
 // Lets a word settle before it changes colour.
 const HIGHLIGHT_DELAY = 0.3;
 
-const firstName = profile.name.split(' ')[0];
-const words = `Hi, I'm ${firstName}. I build web apps from idea to launch.`.split(' ');
-const highlights: Record<string, number> = { idea: STAGES.Idea, 'launch.': STAGES.Launch };
+// A part with a stage is highlighted when that stage of the illustration starts.
+const headline: { text: string; stage?: keyof typeof STAGES }[] = [
+  { text: `Hi, I'm ${firstName}. I build web apps from` },
+  { text: 'idea', stage: 'Idea' },
+  { text: 'to' },
+  { text: 'launch.', stage: 'Launch' },
+];
+const words = headline.flatMap(({ text, stage }) =>
+  text.split(' ').map((word) => ({ word, stage }))
+);
 
 const Hero = () => (
   <Box sx={styles.container}>
     <Box>
       {/* The spaces between the words are real, so it reads as one sentence. */}
       <Typography sx={styles.headline}>
-        {words.map((word, index) => (
-          <React.Fragment key={word}>
+        {words.map(({ word, stage }, index) => (
+          <React.Fragment key={`${index}-${word}`}>
             {index > 0 && ' '}
             <Box
               component="span"
-              sx={word in highlights ? styles.highlightedWord : styles.word}
-              style={word in highlights ? startAt(highlights[word] + HIGHLIGHT_DELAY) : undefined}
+              sx={stage ? styles.highlightedWord : styles.word}
+              style={stage ? startAt(STAGES[stage] + HIGHLIGHT_DELAY) : undefined}
             >
               <Box component="span" sx={styles.risingWord} style={startAt(index * WORD_STEP)}>
                 {word}

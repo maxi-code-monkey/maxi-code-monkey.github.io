@@ -5,7 +5,10 @@ import { render, screen, within } from "@testing-library/react";
 import App from "./App";
 
 const expectPlainLink = (link: HTMLElement) => {
-  expect(within(link).queryByRole("button")).not.toBeInTheDocument();
+  // Inside it or beside it.
+  expect(
+    within(link.parentElement as HTMLElement).queryByRole("button")
+  ).not.toBeInTheDocument();
   expect(link.closest("button")).toBeNull();
 };
 
@@ -134,7 +137,7 @@ describe("App", () => {
     emailLinks.forEach((link) => expect(link).not.toHaveAttribute("target"));
   });
 
-  it("offers Say Hello! as a link, with no button inside or around it", () => {
+  it("offers Say Hello! as a link, with no button inside, beside or around it", () => {
     render(<App />);
 
     expectPlainLink(screen.getByRole("link", { name: "Say Hello!" }));

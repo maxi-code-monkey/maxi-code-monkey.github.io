@@ -1,6 +1,6 @@
 import { keyframes, SxProps, Theme } from '@mui/material';
 
-import { fadeIn, highlight, playOnce, startAt } from '../../utils/animations';
+import { fadeInKeyframes, highlightKeyframes, playOnce, startAt } from '../../utils/animations';
 
 type Key =
   | 'container'
@@ -45,7 +45,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
   highlightedWord: (theme: Theme) => ({
     ...wordMask,
     color: theme.palette.text.disabled,
-    ...playOnce(highlight, 0.5),
+    ...playOnce(highlightKeyframes, 0.5),
   }),
   risingWord: { display: 'inline-block', ...playOnce(rise, 0.7) },
   facts: (theme: Theme) => ({
@@ -54,7 +54,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     fontSize: '1.125rem',
     lineHeight: 1.5,
     color: theme.palette.text.secondary,
-    ...playOnce(fadeIn, 0.6),
+    ...playOnce(fadeInKeyframes, 0.6),
     ...startAt(0.5),
   }),
   actions: {
@@ -62,7 +62,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     flexDirection: { xs: 'column', sm: 'row' },
     gap: '0.75rem',
     marginTop: '1.5rem',
-    ...playOnce(fadeIn, 0.6),
+    ...playOnce(fadeInKeyframes, 0.6),
     ...startAt(0.6),
   },
 };

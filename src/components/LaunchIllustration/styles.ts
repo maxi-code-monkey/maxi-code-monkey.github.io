@@ -1,6 +1,6 @@
 import { keyframes, SxProps, Theme } from '@mui/material';
 
-import { fadeIn, highlight, playOnce } from '../../utils/animations';
+import { fadeInKeyframes, highlightKeyframes, playOnce } from '../../utils/animations';
 
 type Key = 'container' | 'stages';
 
@@ -44,14 +44,14 @@ export const styles: Record<Key, SxProps<Theme>> = {
     '& .accent': { fill: theme.palette.text.disabled },
     '& .on-accent': { fill: theme.palette.background.default },
 
-    '& .fade': playOnce(fadeIn, 0.8),
+    '& .fade': playOnce(fadeInKeyframes, 0.8),
     '& .draw': playOnce(draw, 1.1),
     '& .draw-fast': playOnce(draw, 0.6),
     '& .pop': playOnce(pop, 0.5),
     '& .grow': { ...playOnce(grow, 0.5), transformOrigin: 'left' },
     '& .lift': playOnce(lift, 0.8),
     '& .ring': { ...playOnce(ring, 0.7), opacity: 0 },
-    '& .stage': { ...playOnce(highlight, 0.4), color: theme.palette.text.disabled },
+    '& .stage': { ...playOnce(highlightKeyframes, 0.4), color: theme.palette.text.disabled },
   }),
   stages: (theme: Theme) => ({
     display: 'flex',

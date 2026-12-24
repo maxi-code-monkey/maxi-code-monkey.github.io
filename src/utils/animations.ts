@@ -2,7 +2,7 @@ import { keyframes } from '@mui/material';
 
 const ENTRANCE_DURATION = '1.25s';
 
-const fadeInKeyframes = keyframes`
+export const fadeInKeyframes = keyframes`
   from {
     opacity: 0;
   }
@@ -40,10 +40,8 @@ const STAGGER_MAX_STEPS = 3;
 export const staggerDelay = (index: number) =>
   `${Math.min(index, STAGGER_MAX_STEPS) * STAGGER_STEP_MS}ms`;
 
-export const fadeIn = fadeInKeyframes;
-
 // Turns text to its own colour, starting from its parent's.
-export const highlight = keyframes`from { color: inherit; }`;
+export const highlightKeyframes = keyframes`from { color: inherit; }`;
 
 // For a sequence that plays once and settles on the element's own styles. Set `animationDelay`
 // on the element to place it in the sequence: `backwards` holds the first keyframe until then.
