@@ -37,7 +37,7 @@ const layOut = (scroller: HTMLElement) => {
 };
 
 const header = (container: HTMLElement) =>
-  container.querySelector(".main-info-container");
+  container.querySelector(".header-container");
 
 const sectionLinks = () =>
   within(screen.getByRole("navigation", { name: "Sections" })).getAllByRole("link");

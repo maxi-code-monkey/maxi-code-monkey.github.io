@@ -1,9 +1,8 @@
 import React from "react";
 import { Box } from "@mui/material";
 
-import MainInfo from "../../modules/MainInfo";
-
-import SectionNav from "../../components/SectionNav";
+import Header from "../Header";
+import SectionNav from "../SectionNav";
 import {
   SectionDeclaration,
   sectionNumber,
@@ -23,7 +22,7 @@ const PageLayout = ({ sections = defaultSections }: Props) => {
   return (
     <Box className='page-layout' sx={styles.pageLayout}>
       <Box component='header' className='page-header' sx={styles.header}>
-        <MainInfo compact={compact} />
+        <Header compact={compact} />
       </Box>
       <SectionNav sections={sections} currentId={currentId} onSelect={goTo} />
       <Box component='main' ref={scrollerRef} className='page-sections' sx={styles.sections}>

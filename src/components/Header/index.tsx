@@ -15,9 +15,9 @@ interface Props {
   compact?: boolean;
 }
 
-const MainInfo = ({ compact = false }: Props) => {
+const Header = ({ compact = false }: Props) => {
   return (
-    <Box className={`main-info-container${compact ? ' compact' : ''}`} sx={styles.sectionContainer}>
+    <Box className={`header-container${compact ? ' compact' : ''}`} sx={styles.sectionContainer}>
       <Box className='img-container' sx={styles.avatarContainer}>
         <Avatar sx={styles.avatar} src={ProfilePic} alt='' />
       </Box>
@@ -56,4 +56,4 @@ const MainInfo = ({ compact = false }: Props) => {
   );
 }
 
-export default MainInfo;
+export default Header;
