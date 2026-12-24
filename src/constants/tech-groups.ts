@@ -1,9 +1,9 @@
 /** Display order of the stack groups, and which technologies belong to each. */
 const TECH_GROUPS: Array<{ label: string; items: string[] }> = [
-  { label: 'Frontend', items: ['ReactJS', 'NextJS', 'MUI', 'SCSS', 'SASS'] },
-  { label: 'Backend', items: ['NodeJS', 'MongoDB', 'Redis'] },
+  { label: 'Frontend', items: ['ReactJS', 'NextJS', 'TypeScript', 'Tailwind', 'MUI', 'SCSS', 'SASS'] },
+  { label: 'Backend', items: ['NodeJS', 'MongoDB', 'Redis', 'Postgres', 'Supabase', 'Drizzle'] },
   { label: 'Platform', items: ['AWS', 'Contentful'] },
-  { label: 'Testing', items: ['Jest'] },
+  { label: 'Testing', items: ['Jest', 'Vitest'] },
 ];
 
 export interface TechGroup {

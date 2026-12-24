@@ -3,11 +3,13 @@ import type { SvgIconComponent } from '@mui/icons-material';
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
 import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
 
 import About from '../modules/About';
 import Contact from '../modules/Contact';
 import WorkExperience from '../modules/Experience';
+import PersonalProjects from '../modules/PersonalProjects';
 import Referrals from '../modules/Referrals';
 
 export interface SectionProps {
@@ -35,6 +37,7 @@ export const sections: SectionDeclaration[] = [
   { id: 'about', title: 'About Me', Component: About, Icon: PersonOutlineIcon, className: 'about-container' },
   { id: 'work-referrals', title: 'Work Referrals', Component: Referrals, Icon: FormatQuoteIcon },
   { id: 'work-experience', title: 'Work Experience', Component: WorkExperience, Icon: WorkOutlineIcon },
+  { id: 'personal-projects', title: 'Personal Projects', Component: PersonalProjects, Icon: RocketLaunchOutlinedIcon },
   { id: 'contact', title: 'And now what', Component: Contact, Icon: ForumOutlinedIcon },
 ];
 

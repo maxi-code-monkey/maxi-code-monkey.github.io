@@ -58,7 +58,8 @@ describe("PageLayout", () => {
     expect(numberIn(container, "work-referrals")).toBe("01.");
     expect(numberIn(container, "about")).toBe("02.");
     expect(numberIn(container, "work-experience")).toBe("03.");
-    expect(numberIn(container, "contact")).toBe("04.");
+    expect(numberIn(container, "personal-projects")).toBe("04.");
+    expect(numberIn(container, "contact")).toBe("05.");
   });
 
   it("keeps the about wrapper hook around the About section", () => {

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 
 import WorkExperience from '.';
 import { WorkExperiences } from '../../constants/work-experiences';
+import { personalProjects } from '../../constants/personal-projects';
 import { groupStack } from '../../constants/tech-groups';
 
 const renderSection = () =>
@@ -58,8 +59,10 @@ describe('groupStack', () => {
     expect(groupStack(['Elixir'])).toEqual([{ label: 'Other', items: ['Elixir'] }]);
   });
 
-  it('knows every technology used in the work history', () => {
-    const labels = WorkExperiences.flatMap(({ stack }) => groupStack(stack)).map(({ label }) => label);
+  it('knows every technology used in the work history and the personal projects', () => {
+    const labels = [...WorkExperiences, ...personalProjects]
+      .flatMap(({ stack }) => groupStack(stack))
+      .map(({ label }) => label);
     expect(labels).not.toContain('Other');
   });
 });
