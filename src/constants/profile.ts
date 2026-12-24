@@ -23,6 +23,8 @@ export const profile: Profile = {
   reactStartYear: 2016,
 };
 
+export const firstName = profile.name.split(' ')[0];
+
 export const yearsSince = (startYear: number, now: Date = new Date()): number =>
   now.getFullYear() - startYear;
 

@@ -3,7 +3,7 @@ import { SxProps, Theme } from '@mui/material';
 import { CONTENT_PADDING_X } from '../../constants/layout';
 import { fadeInUp } from '../../utils/animations';
 
-type Key = 'sectionContainer' | 'name' | 'workTitle' | 'description' | 'avatarContainer' | 'avatar' | 'link' | 'linksContainer';
+type Key = 'sectionContainer' | 'name' | 'workTitle' | 'avatarContainer' | 'avatar' | 'link' | 'linksContainer';
 
 // The page header. It has a full and a compact size, which differ only in styles: the layout
 // adds the `compact` class to the container once the visitor scrolls.
@@ -36,13 +36,13 @@ export const styles: Record<Key, SxProps<Theme>> = {
     paddingInline: { xs: '1rem', md: CONTENT_PADDING_X },
     [theme.breakpoints.down('sm')]: {
       gridTemplateColumns: 'auto 1fr',
-      gridTemplateAreas: '"avatar name" "avatar title" "tagline tagline"',
+      gridTemplateAreas: '"avatar name" "avatar title"',
       // The links are placed over the bottom padding, so they can slide up beside the name.
       paddingBlock: `1.5rem calc(${LINK_SIZE} + 2rem)`,
     },
     [theme.breakpoints.up('sm')]: {
       gridTemplateColumns: 'auto 1fr auto',
-      gridTemplateAreas: '"avatar name links" "avatar title links" "avatar tagline links"',
+      gridTemplateAreas: '"avatar name links" "avatar title links"',
       paddingBlock: '1.5rem 1rem',
     },
     '&.compact': { paddingBlock: '0.625rem' },
@@ -80,17 +80,6 @@ export const styles: Record<Key, SxProps<Theme>> = {
       // As tall as the links beside it.
       [COMPACT]: { lineHeight: 1.5 },
     },
-  }),
-  description: (theme: Theme) => ({
-    gridArea: 'tagline',
-    maxHeight: '6rem',
-    overflow: 'hidden',
-    paddingTop: '0.5rem',
-    fontSize: '1rem',
-    lineHeight: 1.4,
-    color: theme.palette.text.secondary,
-    ...resize(theme, ['max-height', 'padding', 'opacity']),
-    [COMPACT]: collapsed,
   }),
   workTitle: (theme: Theme) => ({
     gridArea: 'title',

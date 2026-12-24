@@ -27,9 +27,6 @@ const Header = ({ compact = false }: Props) => {
       <Typography className='work-title' variant='h3' sx={styles.workTitle}>
         {profile.roleTitle}
       </Typography>
-      <Typography className='description' variant='body1' sx={styles.description}>
-        I love to build all kind of new and exciting things.
-      </Typography>
       <Box className='links-container' sx={styles.linksContainer}>
         <Box className='gh-link' sx={styles.link}>
           <Link target="_blank" aria-label="GitHub" href={profile.links.github} underline="none">
@@ -42,12 +39,12 @@ const Header = ({ compact = false }: Props) => {
           </Link>
         </Box>
         <Box className='outlook-link' sx={styles.link}>
-          <Link target="_blank" aria-label="Email (Outlook)" href={mailto(profile.emails.live)} underline="none">
+          <Link aria-label="Email (Outlook)" href={mailto(profile.emails.live)} underline="none">
             <OutlookIcon/>
           </Link>
         </Box>
         <Box className='gmail-link' sx={styles.link}>
-          <Link target="_blank" aria-label="Email (Gmail)" href={mailto(profile.emails.gmail)} underline="none">
+          <Link aria-label="Email (Gmail)" href={mailto(profile.emails.gmail)} underline="none">
             <GmailIcon />
           </Link>
         </Box>

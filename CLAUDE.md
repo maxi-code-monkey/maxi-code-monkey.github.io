@@ -38,6 +38,7 @@ ESLint uses the `react-app` config in `package.json`. `eslintrc.js` (airbnb-type
 - Each component/module has a `styles.ts` exporting `styles: Record<Key, SxProps<Theme>>`, consumed via `sx={styles.foo}`. Style entries are often functions of `theme`.
 - Theme (dark palette, colors, typography overrides for h1–h3/body1) is in `src/utils/theme.ts`; use `theme.palette.text.*` etc. rather than hard-coded colors.
 - Entrance animations are shared from `src/utils/animations.ts` (`fadeInUp`, spread into a style object); they respect `prefers-reduced-motion`. For scroll-triggered entrances, combine it with `useInView` (`src/utils/useInView.ts`, fires once) and `staggerDelay`, as `ExperienceCard` does. jsdom has no `IntersectionObserver`: `useInView` then starts visible, and tests of observer behaviour must mock it.
+- A sequence that plays once (the hero's headline and `LaunchIllustration`) uses `playOnce` and `startAt` from the same file. The element's own styles are the finished state, so reduced motion and print need nothing else. Keep self-starting motion within 5 seconds.
 
 ## Agent skills
 

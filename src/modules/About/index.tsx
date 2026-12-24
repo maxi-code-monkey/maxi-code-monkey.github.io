@@ -28,7 +28,7 @@ const About = ({ id, number, title }: SectionProps) => {
           a little bit of {' '} <InlineTypography text="NodeJS" /> and {' '} <InlineTypography text="React Native" /> here and there.
         </Typography>
         <Typography sx={styles.message} variant="body1">
-          My main objective nowadays is to go a little bit deeper into the rabit hole as a Fullstack Developer and keep on working and improving
+          My main objective nowadays is to go a little bit deeper into the rabbit hole as a Fullstack Developer and keep on working and improving
           my {' '} <InlineTypography text="NodeJS" /> skills and keep on creating new and amazing stuff with {' '} <InlineTypography text="ReactJS" /> 
         </Typography>
       </Box>

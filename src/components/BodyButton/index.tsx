@@ -1,42 +1,56 @@
 import React from 'react';
-import { Typography, Button, Link } from '@mui/material'
-import { Variant } from '@mui/material/styles/createTypography';
+import { Button } from '@mui/material';
 import { styles } from './styles';
 
-export type ButtonVariant = 'BIG' | 'SMALL';
+export type ButtonSize = 'BIG' | 'MEDIUM';
 
 interface Props {
   text: string;
-  typographyVariant?: Variant;
+  /** With an address it renders a link, otherwise a real button. */
+  href?: string;
+  /** File name to save the address as. The link then downloads instead of opening. */
+  download?: string;
+  /** Accessible name, when the text alone doesn't say what will happen. */
+  ariaLabel?: string;
+  /** Shown after the text. */
+  icon?: React.ReactNode;
   buttonVariant?: 'outlined' | 'contained';
-  isALink?: boolean;
-  linkHref?: string;
-  variant?: ButtonVariant;
-};
+  size?: ButtonSize;
+}
 
 const BodyButton = ({
   text,
-  typographyVariant = "body1",
-  buttonVariant = "outlined",
-  isALink = false,
-  linkHref,
-  variant = "BIG",
+  href,
+  download,
+  ariaLabel,
+  icon,
+  buttonVariant = 'outlined',
+  size = 'BIG',
 }: Props) => {
-  return isALink && linkHref && linkHref?.length > 0 ? (
-    <Link href={linkHref} target="_blank" rel="noopener noreferrer" underline="none">
-      <Button sx={styles.button[variant]} variant={buttonVariant} color="secondary">
-        <Typography variant={typographyVariant}>
-          {text}
-        </Typography>
-      </Button> 
-    </Link>
-  ) : (
-    <Button sx={styles.button[variant]} variant={buttonVariant} color="secondary">
-      <Typography variant={typographyVariant}>
-        {text}
-      </Typography>
+  const look = {
+    'aria-label': ariaLabel,
+    color: 'secondary',
+    disableElevation: true,
+    endIcon: icon,
+    sx: styles[size],
+    variant: buttonVariant,
+  } as const;
+
+  if (!href) return <Button {...look}>{text}</Button>;
+
+  // An email link in a new tab would leave an empty tab behind, and a download needs none.
+  const opensNewTab = !download && !href.startsWith('mailto:');
+
+  return (
+    <Button
+      {...look}
+      href={href}
+      download={download}
+      {...(opensNewTab && { target: '_blank', rel: 'noopener noreferrer' })}
+    >
+      {text}
     </Button>
   );
-}
+};
 
 export default BodyButton;
