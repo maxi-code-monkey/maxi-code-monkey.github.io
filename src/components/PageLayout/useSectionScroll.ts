@@ -25,7 +25,7 @@ export const useSectionScroll = (sections: SectionDeclaration[]) => {
   const [currentId, setCurrentId] = useState(sections[0]?.id);
   /** A link was followed and the visitor hasn't scrolled since. */
   const followedLink = useRef(false);
-  /** The visitor did something that scrolls, so the next scroll event is theirs. */
+  /** The visitor's last action was one that can scroll, so scroll events count as theirs. */
   const visitorInput = useRef(false);
 
   useLayoutEffect(() => {
@@ -56,6 +56,10 @@ export const useSectionScroll = (sections: SectionDeclaration[]) => {
     const handleInput = () => {
       visitorInput.current = true;
     };
+    // Keyboard clicks included: a role that opens can move the page, whatever was pressed to reach it.
+    const handleClick = () => {
+      visitorInput.current = false;
+    };
     const handleKeyDown = ({ key }: KeyboardEvent) => {
       if (SCROLL_KEYS.includes(key)) handleInput();
     };
@@ -69,6 +73,7 @@ export const useSectionScroll = (sections: SectionDeclaration[]) => {
     scroller.addEventListener('wheel', handleInput, { passive: true });
     scroller.addEventListener('touchmove', handleInput, { passive: true });
     scroller.addEventListener('mousedown', handleMouseDown);
+    scroller.addEventListener('click', handleClick);
     window.addEventListener('keydown', handleKeyDown);
     // Opening a role or resizing the window moves the sections without a scroll event.
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
@@ -78,6 +83,7 @@ export const useSectionScroll = (sections: SectionDeclaration[]) => {
       scroller.removeEventListener('wheel', handleInput);
       scroller.removeEventListener('touchmove', handleInput);
       scroller.removeEventListener('mousedown', handleMouseDown);
+      scroller.removeEventListener('click', handleClick);
       window.removeEventListener('keydown', handleKeyDown);
       observer?.disconnect();
     };

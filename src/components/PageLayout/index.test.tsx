@@ -224,7 +224,18 @@ describe("PageLayout", () => {
       it("keeps it marked when opening a role moves the page", () => {
         const { scroller, scroll } = followToPageEnd();
         userEvent.click(within(scroller).getByRole("button", { name: /DevBase/ }));
-        scroll(2590);
+        scroll(2599);
+        expect(currentLinks()).toEqual(["Work Experience"]);
+      });
+
+      it.each(["{Enter}", "{space}"])("keeps it marked when a role is opened with Tab and %s", (key) => {
+        const { scroller, scroll } = followToPageEnd();
+        userEvent.tab();
+        const role = within(scroller).getByRole("button", { name: /Arionkoder/ });
+        expect(role).toHaveFocus();
+        userEvent.keyboard(key);
+        expect(role).toHaveAttribute("aria-expanded", "true");
+        scroll(2599);
         expect(currentLinks()).toEqual(["Work Experience"]);
       });
     });
