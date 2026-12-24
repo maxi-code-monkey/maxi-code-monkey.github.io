@@ -11,7 +11,7 @@ Personal portfolio site (single page) built with Create React App + TypeScript, 
 Both `package-lock.json` and `yarn.lock` are committed; npm is what the README uses.
 
 - `npm start`: dev server on http://localhost:3000; `npm run build` outputs to `build/`
-- `npm run lint`: `tsc --noEmit` over all of `src`, then ESLint. The ESLint glob is unquoted, so the shell expands it and only files exactly one directory below `src` are linted (`src/utils/*`, not `src/components/*/*`). For full coverage run `npx eslint 'src/**/*.{ts,tsx}'`. `npm run format` (Prettier) has the same limitation.
+- `npm run lint`: `tsc --noEmit`, then ESLint, both over all of `src`. `npm run lint:fix` autofixes; `npm run format` runs Prettier over `src`. Keep the globs in these scripts quoted, otherwise the shell expands them and skips nested files.
 - `npm test`: Jest via react-scripts (watch mode). One-shot: `npm test -- --watchAll=false`; single file or test: `npm test -- --watchAll=false src/components/Quotes` or `-t "<name>"`.
 - `npm run deploy`: builds and pushes `build/` to the `gh-pages` branch, which is the live site. Merging does not deploy; there is no CI.
 
