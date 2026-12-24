@@ -1,8 +1,18 @@
 import { createTheme } from "@mui/material/styles";
 
+// PROTOTYPE: light values for the same roles, shown with ?theme=light.
+const light = {
+  mode: "light" as const,
+  primary: { main: "#00629b", light: "#3a86b5", dark: "#004a75" },
+  secondary: { main: "#00629b", dark: "#e3ebf6" },
+  background: { default: "#f5f8fc", paper: "#ffffff" },
+  text: { primary: "#112240", secondary: "#475470", disabled: "#00629b" },
+};
+export const isLight = () => new URLSearchParams(window.location.search).get("theme") === "light";
+
 export const getTheme = () => {
   const theme = createTheme({
-    palette: {
+    palette: isLight() ? light : {
       mode: "dark",
       primary: {
         main: "#57cbff",
