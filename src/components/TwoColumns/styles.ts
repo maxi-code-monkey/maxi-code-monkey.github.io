@@ -26,6 +26,8 @@ export const styles: Record<Key, SxProps<Theme>> = {
     height: '100%',
     overflowX: 'hidden',
     overflowY: 'auto',
+    // Experience cards keep themselves in view when opened; browser scroll anchoring would fight that.
+    overflowAnchor: 'none',
     [theme.breakpoints.up('md')]: {
       '.about-container': {
         marginBottom: '4.5rem'

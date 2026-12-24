@@ -15,6 +15,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
   experienceContainer: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '1rem',
+    gap: '0.5rem',
+    width: '100%',
   }
 };

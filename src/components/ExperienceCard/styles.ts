@@ -1,80 +1,149 @@
-import { SxProps, Theme } from '@mui/material';
+import { alpha, SxProps, Theme } from '@mui/material';
 
 import { fadeInUp } from '../../utils/animations';
 
-type Key = 'cardContainer' | 'years' | 'position' | 'descParagraph' | 'pillsContainer' | 'rightColumn' | 'cardContainerWithPointer';
+type Key =
+  | 'card'
+  | 'heading'
+  | 'toggle'
+  | 'title'
+  | 'employer'
+  | 'position'
+  | 'years'
+  | 'chevron'
+  | 'panel'
+  | 'panelOpen'
+  | 'panelClip'
+  | 'panelContent'
+  | 'description'
+  | 'paragraph'
+  | 'link'
+  | 'linkIcon'
+  | 'stack'
+  | 'stackLabel'
+  | 'stackItems';
 
-const defaultCardStyling: SxProps<Theme> = (theme: Theme) => ({
-  borderRadius: '0.5rem',
-  height: '100%',
-  display: 'flex',
-  flexDirection: 'column',
-  padding: '1.5rem',
-  border: '1px solid transparent',
-  // Hidden until the card scrolls into view; `.visible` plays the staggered entrance.
-  opacity: 0,
-  pointerEvents: 'none',
-  '@media print': { opacity: 1, pointerEvents: 'auto' },
-  '&.visible': {
-    pointerEvents: 'auto',
-    ...fadeInUp,
-    animationDelay: 'var(--entrance-delay, 0ms)',
-    opacity: 1,
-  },
-  transition: theme.transitions.create(['transform', 'box-shadow', 'border-color'], {
-    duration: theme.transitions.duration.standard,
-  }),
-  '&:hover': {
-    borderColor: theme.palette.text.secondary,
-    transform: 'translateY(-2px)',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
-  },
-  '@media (prefers-reduced-motion: reduce)': {
-    transition: 'none',
-    '&:hover': {
-      borderColor: theme.palette.text.secondary,
-      transform: 'none',
-    },
-  },
-});
+const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 export const styles: Record<Key, SxProps<Theme>> = {
-  cardContainer: (theme: Theme) => ({
-    ...defaultCardStyling(theme),
-  }),
-  cardContainerWithPointer: (theme: Theme) => ({
-    ...defaultCardStyling(theme),
-    cursor: 'pointer',
-  }),
-  years: (theme: Theme) => ({
-    fontSize: '1rem',
-    color: theme.palette.text.secondary
-  }),
-  position: (theme: Theme) => ({
-    color: theme.palette.text.primary
-  }),
-  descParagraph: (theme: Theme) => ({
+  card: (theme: Theme) => ({
+    scrollMarginTop: '1rem',
+    borderRadius: '0.75rem',
+    border: '1px solid transparent',
     color: theme.palette.text.secondary,
-    fontSize: '1rem'
-  }),
-  pillsContainer: () => ({
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '1rem',
-    height: 0,
-    visibility: 'hidden',
+    // Hidden until the card scrolls into view; `.visible` plays the staggered entrance.
     opacity: 0,
-    transition: 'visibility 0s, opacity 0.75s linear',
-    '&.hovered': {
-      visibility: 'visible',
+    pointerEvents: 'none',
+    '&.visible': {
+      pointerEvents: 'auto',
+      ...fadeInUp,
+      animationDelay: 'var(--entrance-delay, 0ms)',
       opacity: 1,
-      height: 'auto',
-    }
+    },
+    transition: theme.transitions.create(['background-color', 'border-color']),
+    '&:hover, &.open': { color: theme.palette.text.primary },
+    '&.open': {
+      backgroundColor: theme.palette.secondary.dark,
+      borderColor: alpha(theme.palette.text.disabled, 0.45),
+    },
+    '&.open .employer': {
+      color: theme.palette.text.disabled,
+      fontSize: 'clamp(2.5rem, 5vw, 4.25rem)',
+      transition: theme.transitions.create(['font-size', 'color']),
+    },
+    '&.open .chevron': { transform: 'rotate(180deg)' },
+    [REDUCED_MOTION]: {
+      transition: 'none',
+      '&.open .employer, & .panel, & .chevron': { transition: 'none' },
+    },
+    '@media print': {
+      opacity: 1,
+      '& .panel': { gridTemplateRows: '1fr', visibility: 'visible' },
+    },
   }),
-  rightColumn: () => ({
-    paddingTop: '1.5rem',
+  heading: { padding: 0, fontSize: 'inherit', lineHeight: 'inherit' },
+  toggle: (theme: Theme) => ({
+    appearance: 'none',
+    background: 'none',
+    border: 0,
+    margin: 0,
+    font: 'inherit',
+    color: 'inherit',
+    textAlign: 'left',
+    cursor: 'pointer',
+    width: '100%',
+    display: 'flex',
+    flexDirection: { xs: 'column', md: 'row' },
+    justifyContent: 'space-between',
+    alignItems: { md: 'center' },
+    gap: '0.75rem 1.5rem',
+    padding: { xs: '1rem', md: '1.25rem 2rem' },
+    borderRadius: '0.75rem',
+    '&:focus-visible': {
+      outline: `2px solid ${theme.palette.text.disabled}`,
+      outlineOffset: '-2px',
+    },
+  }),
+  title: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
+  employer: {
+    fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
+    fontWeight: 700,
+    lineHeight: 1,
+    letterSpacing: '-0.03em',
+  },
+  position: { fontSize: '1.125rem', lineHeight: 1.3 },
+  years: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '0.75rem',
+    fontSize: '1rem',
+    whiteSpace: 'nowrap',
+    fontVariantNumeric: 'tabular-nums',
+  },
+  chevron: (theme: Theme) => ({ transition: theme.transitions.create('transform') }),
+  // Closing is instant so the newly opened card can be kept in view straight away.
+  panel: { display: 'grid', gridTemplateRows: '0fr', visibility: 'hidden' },
+  // Animating the row from 0fr to 1fr opens the panel to its natural height.
+  panelOpen: (theme: Theme) => ({
+    display: 'grid',
+    gridTemplateRows: '1fr',
+    visibility: 'visible',
+    transition: theme.transitions.create('grid-template-rows'),
+  }),
+  panelClip: { overflow: 'hidden', minHeight: 0 },
+  panelContent: {
+    display: 'grid',
+    gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 15rem' },
+    gap: { xs: '2rem', lg: '3rem' },
+    padding: { xs: '0.5rem 1rem 1.5rem', md: '0.75rem 2rem 2rem' },
+  },
+  description: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '1rem'
+    gap: '1rem',
+    maxWidth: '65ch',
+  },
+  paragraph: (theme: Theme) => ({
+    color: theme.palette.text.primary,
+    fontSize: '1.0625rem',
+    lineHeight: 1.6,
   }),
+  link: (theme: Theme) => ({
+    alignSelf: 'flex-start',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.25rem',
+    marginTop: '0.5rem',
+    color: theme.palette.text.disabled,
+    textUnderlineOffset: '4px',
+  }),
+  linkIcon: { fontSize: '1.125rem' },
+  stack: { margin: 0, display: 'flex', flexDirection: 'column', gap: '1.25rem' },
+  stackLabel: (theme: Theme) => ({
+    color: theme.palette.text.secondary,
+    fontSize: '0.875rem',
+    marginBottom: '0.5rem',
+  }),
+  stackItems: { margin: 0, display: 'flex', flexWrap: 'wrap', gap: '0.5rem' },
 };

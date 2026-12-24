@@ -1,4 +1,4 @@
-export interface ExperienceCardProps {
+export interface Experience {
   fromYear: string;
   toYear: string;
   position: string;
@@ -6,6 +6,11 @@ export interface ExperienceCardProps {
   description: Array<string>;
   stack: Array<string>;
   url?: string;
+}
+
+export interface ExperienceCardProps extends Experience {
+  isOpen: boolean;
+  onToggle: () => void;
   // Position in the list, used to stagger the entrance animation.
   index?: number;
 }

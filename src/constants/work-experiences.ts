@@ -1,6 +1,6 @@
-import { ExperienceCardProps } from "../components/ExperienceCard/types";
+import { Experience } from "../components/ExperienceCard/types";
 
-export const WorkExperiences: Array<ExperienceCardProps> = [
+export const WorkExperiences: Array<Experience> = [
   {
     position: "Senior Software Engineer",
     employer: "Arionkoder",
