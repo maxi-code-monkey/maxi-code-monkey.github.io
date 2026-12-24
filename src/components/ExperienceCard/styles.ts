@@ -114,8 +114,8 @@ export const styles: Record<Key, SxProps<Theme>> = {
   panelClip: { overflow: 'hidden', minHeight: 0 },
   panelContent: {
     display: 'grid',
-    gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 15rem' },
-    gap: { xs: '2rem', lg: '3rem' },
+    gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1fr) 15rem' },
+    gap: { xs: '2rem', md: '3rem' },
     padding: { xs: '0.5rem 1rem 1.5rem', md: '0.75rem 2rem 2rem' },
   },
   description: {

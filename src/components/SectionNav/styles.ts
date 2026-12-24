@@ -1,5 +1,7 @@
 import { SxProps, Theme } from '@mui/material';
 
+import { CONTENT_PADDING_X } from '../../constants/layout';
+
 type Key = 'container' | 'link';
 
 // Phones in landscape: the bar must not take the height the compact header frees.
@@ -15,7 +17,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     order: 1,
     backgroundColor: theme.palette.background.default,
     borderTop: `1px solid ${theme.palette.secondary.dark}`,
-    [theme.breakpoints.up('md')]: { display: 'none' },
+    paddingInline: { md: CONTENT_PADDING_X },
     '@media print': { display: 'none' },
   }),
   link: (theme: Theme) => ({
@@ -30,6 +32,14 @@ export const styles: Record<Key, SxProps<Theme>> = {
     lineHeight: 1.15,
     textAlign: 'center',
     textDecoration: 'none',
+    [theme.breakpoints.up('md')]: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: '0.5rem',
+      minHeight: '2.75rem',
+      padding: '0 0.125rem',
+      whiteSpace: 'nowrap',
+    },
     '&:hover': { color: theme.palette.text.primary },
     '&[aria-current]': {
       color: theme.palette.text.disabled,

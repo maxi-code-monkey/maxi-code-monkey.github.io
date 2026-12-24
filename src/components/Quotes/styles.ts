@@ -53,10 +53,11 @@ export const styles: Record<Key, SxProps<Theme>> = {
     fontStyle: 'italic',
     fontWeight: 400,
     lineHeight: 1.35,
+    maxWidth: { md: '55ch' },
     '&::before': { content: '"“"', ...quoteMark(theme) },
     '&::after': { content: '"”"', marginLeft: '0.5rem', ...quoteMark(theme) },
   }),
-  paragraph: (theme) => ({ color: theme.palette.text.secondary }),
+  paragraph: (theme) => ({ color: theme.palette.text.secondary, maxWidth: { md: '65ch' } }),
   footer: {
     display: 'flex',
     flexDirection: { xs: 'column', sm: 'row' },

@@ -12,10 +12,11 @@ export const styles: Record<Key, SxProps<Theme>> = {
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'flex-start',
-    padding: '0 1rem',
+    padding: { xs: '0 1rem', md: 0 },
   }),
   message: (theme: Theme) => ({
-    padding: '0 30px 20px 30px',
+    padding: { xs: '0 30px 20px 30px', md: '0 0 20px' },
+    maxWidth: { md: '65ch' },
     lineHeight: '1.3',
     textAlign: 'left',
     color: theme.palette.text.secondary,

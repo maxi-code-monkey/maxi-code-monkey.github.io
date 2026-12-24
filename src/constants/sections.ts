@@ -21,23 +21,21 @@ export interface SectionDeclaration {
   id: string;
   title: string;
   Component: React.ComponentType<SectionProps>;
-  /** Shown above the title in the section links. */
+  /** Shown with the title in the section links. */
   Icon: SvgIconComponent;
   /** Wrapper class on the section's container, used as a styling hook. */
   className?: string;
-  /** Sections inside the scroll-to-top region (must be adjacent). */
-  scrollToTop?: boolean;
 }
 
 /**
- * Ordered right-column sections. Displayed numbers (01, 02, ...) come from
+ * Ordered page sections. Displayed numbers (01, 02, ...) come from
  * position in this list, so reordering or adding one is a one-place change.
  */
 export const sections: SectionDeclaration[] = [
   { id: 'about', title: 'About Me', Component: About, Icon: PersonOutlineIcon, className: 'about-container' },
   { id: 'work-referrals', title: 'Work Referrals', Component: Referrals, Icon: FormatQuoteIcon },
-  { id: 'work-experience', title: 'Work Experience', Component: WorkExperience, Icon: WorkOutlineIcon, scrollToTop: true },
-  { id: 'contact', title: 'And now what', Component: Contact, Icon: ForumOutlinedIcon, scrollToTop: true },
+  { id: 'work-experience', title: 'Work Experience', Component: WorkExperience, Icon: WorkOutlineIcon },
+  { id: 'contact', title: 'And now what', Component: Contact, Icon: ForumOutlinedIcon },
 ];
 
 export const sectionNumber = (index: number) =>

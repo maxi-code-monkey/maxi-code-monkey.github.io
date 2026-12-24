@@ -10,6 +10,6 @@ export const styles: Record<Key, SxProps<Theme>> = {
     justifyContent: 'flex-start',
     alignItems: 'flex-end',
     paddingBlockStart: '100px',
-    paddingRight: '1.5rem'
+    paddingRight: { xs: '1.5rem', md: 0 },
   }),
 };
