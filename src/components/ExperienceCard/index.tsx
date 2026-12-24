@@ -1,12 +1,14 @@
-import React, { useState } from "react";
-import { Box, Typography } from "@mui/material";
+import React, { useId, useLayoutEffect, useRef } from 'react';
+import { Box, Link, Typography } from '@mui/material';
+import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
-import { ExperienceCardProps } from "./types";
-import Pill from "../Pill";
-import InlineTypography from "../InlineTypography";
-import { staggerDelay } from "../../utils/animations";
-import { useInView } from "../../utils/useInView";
+import { groupStack } from '../../constants/tech-groups';
+import { staggerDelay } from '../../utils/animations';
+import { useInView } from '../../utils/useInView';
+import Pill from '../Pill';
 
+import { ExperienceCardProps } from './types';
 import { styles } from './styles';
 
 const ExperienceCard = ({
@@ -17,46 +19,91 @@ const ExperienceCard = ({
   stack,
   toYear,
   url,
+  isOpen,
+  onToggle,
   index = 0,
 }: ExperienceCardProps) => {
-  const handleCardClick = () => url && window.open(url, '_blank');
-
   const [cardRef, isVisible] = useInView<HTMLDivElement>();
-  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const panelId = useId();
 
-  const handleOnMouseEnter = () => setIsHovered(true);
-  const handleOnMouseLeave = () => setIsHovered(false);
+  // Opening a card closes the one above it, which can push this one off screen.
+  const wasOpen = useRef(isOpen);
+  useLayoutEffect(() => {
+    if (isOpen && !wasOpen.current) cardRef.current?.scrollIntoView?.({ block: 'nearest' });
+    wasOpen.current = isOpen;
+  }, [isOpen, cardRef]);
 
   return (
     <Box
       ref={cardRef}
-      onClick={handleCardClick}
-      onMouseEnter={handleOnMouseEnter}
-      onMouseLeave={handleOnMouseLeave}
-      className={`experience-card${isVisible ? ' visible' : ''}`}
+      className={`experience-card${isVisible ? ' visible' : ''}${isOpen ? ' open' : ''}`}
       style={{ '--entrance-delay': staggerDelay(index) } as React.CSSProperties}
-      sx={url ? styles.cardContainerWithPointer : styles.cardContainer}
+      sx={styles.card}
     >
-      <Typography sx={styles.years} variant="body1">
-        {fromYear} - {toYear}
+      <Typography variant="h3" sx={styles.heading}>
+        <Box
+          component="button"
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={onToggle}
+          sx={styles.toggle}
+        >
+          <Box component="span" sx={styles.title}>
+            <Box component="span" className="employer" sx={styles.employer}>
+              {employer}
+            </Box>
+            <Box component="span" className="position" sx={styles.position}>
+              {position}
+            </Box>
+          </Box>
+          <Box component="span" sx={styles.years}>
+            {fromYear} – {toYear}
+            <ExpandMoreIcon className="chevron" sx={styles.chevron} />
+          </Box>
+        </Box>
       </Typography>
-      <Box sx={styles.rightColumn}>
-        <Typography sx={styles.position} variant="body1">
-          {position} <InlineTypography text={`@ ${employer}`} />
-        </Typography>
-        {description.map((paragraph, index) => (
-          <Typography sx={styles.descParagraph} key={index} variant="body1">
-            {paragraph}
-          </Typography>
-        ))}
-        <Box sx={styles.pillsContainer} className={`${isHovered ? 'hovered' : ''}`}>
-          {stack.map((tech, index) => (
-            <Pill label={tech} key={index} />
-          ))}
+      <Box id={panelId} className="panel" sx={isOpen ? styles.panelOpen : styles.panel}>
+        <Box sx={styles.panelClip}>
+          <Box sx={styles.panelContent}>
+            <Box sx={styles.description}>
+              {description.map((paragraph) => (
+                <Typography key={paragraph} sx={styles.paragraph} variant="body1">
+                  {paragraph}
+                </Typography>
+              ))}
+              {url && (
+                <Link
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Visit ${employer} (opens in a new tab)`}
+                  sx={styles.link}
+                >
+                  Visit {employer}
+                  <ArrowOutwardIcon sx={styles.linkIcon} />
+                </Link>
+              )}
+            </Box>
+            <Box component="dl" sx={styles.stack}>
+              {groupStack(stack).map(({ label, items }) => (
+                <Box key={label}>
+                  <Box component="dt" sx={styles.stackLabel}>
+                    {label}
+                  </Box>
+                  <Box component="dd" sx={styles.stackItems}>
+                    {items.map((tech) => (
+                      <Pill label={tech} key={tech} />
+                    ))}
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+          </Box>
         </Box>
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 export default ExperienceCard;

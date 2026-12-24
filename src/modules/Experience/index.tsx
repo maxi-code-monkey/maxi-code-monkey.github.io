@@ -1,22 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box } from '@mui/material';
 
 import type { SectionProps } from '../../constants/sections';
 import SectionTitle from '../../components/SectionTitle';
 import { WorkExperiences } from '../../constants/work-experiences';
-import { ExperienceCardProps } from '../../components/ExperienceCard/types';
 import ExperienceCard from '../../components/ExperienceCard';
 
 import { styles } from './styles';
 
 const WorkExperience = ({ id, number, title }: SectionProps) => {
+  // One role open at a time, starting with the most recent; null when all are closed.
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <Box sx={styles.sectionContainer} id={id}>
       <SectionTitle number={number} name={title} />
       <Box className='text-container' sx={styles.experienceContainer}>
-        {WorkExperiences.map((experience: ExperienceCardProps, index: number) => (
-          <ExperienceCard key={`${experience.employer}-${experience.fromYear}-${experience.position}`} index={index} {...experience} />
+        {WorkExperiences.map((experience, index) => (
+          <ExperienceCard
+            key={`${experience.employer}-${experience.fromYear}-${experience.position}`}
+            {...experience}
+            index={index}
+            isOpen={index === openIndex}
+            onToggle={() => setOpenIndex(index === openIndex ? null : index)}
+          />
         ))}
       </Box>
     </Box>
