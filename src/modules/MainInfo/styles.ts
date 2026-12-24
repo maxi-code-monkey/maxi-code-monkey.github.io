@@ -18,7 +18,9 @@ const resize = (theme: Theme, properties: string[]) => ({
 // Hidden visually, still in the accessibility tree.
 const collapsed = { maxHeight: '1px', paddingTop: 0, opacity: 0 };
 
+const LINK_COUNT = 4;
 const LINK_SIZE = '2rem';
+const COMPACT_LINK_GAP = '0.375rem';
 
 export const styles: Record<Key, SxProps<Theme>> = {
   sectionContainer: (theme: Theme) => ({
@@ -136,15 +138,15 @@ export const styles: Record<Key, SxProps<Theme>> = {
     [theme.breakpoints.down('md')]: {
       marginTop: 0,
       ...resize(theme, ['gap', 'left', 'bottom']),
-      [COMPACT]: { gap: '0.375rem' },
+      [COMPACT]: { gap: COMPACT_LINK_GAP },
     },
     [theme.breakpoints.down('sm')]: {
       position: 'absolute',
       left: '1rem',
       bottom: '1rem',
       [COMPACT]: {
-        // Flush right: the width of four links and their gaps, taken from the right edge.
-        left: `calc(100% - 1rem - (4 * ${LINK_SIZE} + 3 * 0.375rem))`,
+        // Flush right: the width of the links and their gaps, taken from the right edge.
+        left: `calc(100% - 1rem - (${LINK_COUNT} * ${LINK_SIZE} + ${LINK_COUNT - 1} * ${COMPACT_LINK_GAP}))`,
         bottom: '0.625rem',
       },
     },

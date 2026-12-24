@@ -96,7 +96,7 @@ describe("TwoColumns", () => {
     });
 
     it("keeps the name and the four social links in both states", () => {
-      const { scroll } = setup();
+      const { container, scroll } = setup();
       const expectContent = () => {
         expect(screen.getByRole("heading", { name: "Maxi Gomez" })).toBeInTheDocument();
         ["GitHub", "LinkedIn", "Email (Outlook)", "Email (Gmail)"].forEach((name) => {
@@ -105,6 +105,7 @@ describe("TwoColumns", () => {
       };
       expectContent();
       scroll(300);
+      expect(header(container)).toHaveClass("compact");
       expectContent();
     });
   });
@@ -143,7 +144,10 @@ describe("TwoColumns", () => {
       layOut(scroller);
       scroll(0);
       expect(currentLinks()).toEqual(["About Me"]);
-      scroll(1000);
+      // The upper third of the 600px container ends at 200px.
+      scroll(799);
+      expect(currentLinks()).toEqual(["About Me"]);
+      scroll(800);
       expect(currentLinks()).toEqual(["Work Referrals"]);
       // "And now what" is still 400px down, below the upper third, but nothing follows it.
       scroll(2600);

@@ -16,7 +16,7 @@ const SectionTitle = ({
       <Typography variant="body1" color="secondary">
         {number}
       </Typography>
-      {/* Focusable from code only: following a section link moves focus here. */}
+      {/* Following a section link looks this up by class, scrolls to it and moves focus here. */}
       <Typography className="section-title" tabIndex={-1} sx={styles.name} variant="h2">
         {name}
       </Typography>

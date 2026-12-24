@@ -42,10 +42,12 @@ export const useSectionScroll = (sections: SectionDeclaration[]) => {
 
     update();
     scroller.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    // Opening a role or resizing the window moves the sections without a scroll event.
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    [scroller, ...Array.from(scroller.children)].forEach((el) => observer?.observe(el));
     return () => {
       scroller.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      observer?.disconnect();
     };
   }, [sections]);
 
