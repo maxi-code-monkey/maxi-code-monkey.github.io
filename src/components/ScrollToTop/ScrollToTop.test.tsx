@@ -35,9 +35,9 @@ const renderInScroller = () => {
 
 test('button is hidden until the wrapped content is on screen', () => {
   renderInScroller();
-  expect(screen.getByLabelText('scroll to top').parentElement).toHaveStyle('opacity: 0');
+  expect(screen.getByLabelText('scroll to top')).not.toBeVisible();
   setVisible(true);
-  expect(screen.getByLabelText('scroll to top').parentElement).not.toHaveStyle('opacity: 0');
+  expect(screen.getByLabelText('scroll to top')).toBeVisible();
 });
 
 test('click scrolls the nearest scrollable ancestor to the top', () => {
