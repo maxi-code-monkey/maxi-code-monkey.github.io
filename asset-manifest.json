@@ -1,9 +1,17 @@
 {
   "files": {
     "main.css": "/static/css/main.3164a195.css",
-    "main.js": "/static/js/main.b032db4a.js",
+    "main.js": "/static/js/main.8ab353fd.js",
     "static/js/787.fb771931.chunk.js": "/static/js/787.fb771931.chunk.js",
+    "static/media/event-night.jpg": "/static/media/event-night.1ae5f3bda3ef38d21efe.jpg",
+    "static/media/event-day.jpg": "/static/media/event-day.6d3981017292d799b0e1.jpg",
+    "static/media/wishlist-day.jpg": "/static/media/wishlist-day.1c49b6fc6ae05c4591a7.jpg",
+    "static/media/invitation-day.jpg": "/static/media/invitation-day.67147ff82020e25965cd.jpg",
+    "static/media/wishlist-night.jpg": "/static/media/wishlist-night.a032ea150fffe9279ee4.jpg",
+    "static/media/new-event-day.jpg": "/static/media/new-event-day.b67ade1a56d891fe8ad4.jpg",
+    "static/media/new-event-night.jpg": "/static/media/new-event-night.6e7cacaf846943234961.jpg",
     "static/media/quotes-martin-villalba.jpeg": "/static/media/quotes-martin-villalba.38531f31ad8cce86ee6f.jpeg",
+    "static/media/invitation-night.jpg": "/static/media/invitation-night.917c72f3ce53761716a4.jpg",
     "static/media/profile_pic.jpeg": "/static/media/profile_pic.b9bed693037461efb3b1.jpeg",
     "static/media/Maximiliano_Gomez.pdf": "/static/media/Maximiliano_Gomez.50e7fd602ed833d5f083.pdf",
     "static/media/quotes-pablo-bonillo.jpeg": "/static/media/quotes-pablo-bonillo.b52e3763695221a876e7.jpeg",
@@ -14,11 +22,11 @@
     "static/media/github-40.svg": "/static/media/github-40.be0f090b330921608d31ff39425998f5.svg",
     "index.html": "/index.html",
     "main.3164a195.css.map": "/static/css/main.3164a195.css.map",
-    "main.b032db4a.js.map": "/static/js/main.b032db4a.js.map",
+    "main.8ab353fd.js.map": "/static/js/main.8ab353fd.js.map",
     "787.fb771931.chunk.js.map": "/static/js/787.fb771931.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.3164a195.css",
-    "static/js/main.b032db4a.js"
+    "static/js/main.8ab353fd.js"
   ]
 }
