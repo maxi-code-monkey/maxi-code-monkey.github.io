@@ -16,7 +16,8 @@ const SectionTitle = ({
       <Typography variant="body1" color="secondary">
         {number}
       </Typography>
-      <Typography sx={styles.name} variant="h2">
+      {/* Focusable from code only: following a section link moves focus here. */}
+      <Typography className="section-title" tabIndex={-1} sx={styles.name} variant="h2">
         {name}
       </Typography>
     </Box>

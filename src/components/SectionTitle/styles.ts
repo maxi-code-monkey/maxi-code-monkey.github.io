@@ -4,7 +4,11 @@ type Key = 'name' | 'container';
 
 export const styles: Record<Key, SxProps<Theme>> = {
   name: (theme: Theme) => ({
-    color: theme.palette.text.primary
+    color: theme.palette.text.primary,
+    '&:focus-visible': {
+      outline: `2px solid ${theme.palette.text.disabled}`,
+      outlineOffset: 0,
+    },
   }),
   container: {
     display: 'flex',

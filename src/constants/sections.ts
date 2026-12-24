@@ -1,4 +1,9 @@
 import React from 'react';
+import type { SvgIconComponent } from '@mui/icons-material';
+import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
+import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
+import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
 
 import About from '../modules/About';
 import Contact from '../modules/Contact';
@@ -16,6 +21,8 @@ export interface SectionDeclaration {
   id: string;
   title: string;
   Component: React.ComponentType<SectionProps>;
+  /** Shown above the title in the section links. */
+  Icon: SvgIconComponent;
   /** Wrapper class on the section's container, used as a styling hook. */
   className?: string;
   /** Sections inside the scroll-to-top region (must be adjacent). */
@@ -27,10 +34,10 @@ export interface SectionDeclaration {
  * position in this list, so reordering or adding one is a one-place change.
  */
 export const sections: SectionDeclaration[] = [
-  { id: 'about', title: 'About Me', Component: About, className: 'about-container' },
-  { id: 'work-referrals', title: 'Work Referrals', Component: Referrals },
-  { id: 'work-experience', title: 'Work Experience', Component: WorkExperience, scrollToTop: true },
-  { id: 'contact', title: 'And now what', Component: Contact, scrollToTop: true },
+  { id: 'about', title: 'About Me', Component: About, Icon: PersonOutlineIcon, className: 'about-container' },
+  { id: 'work-referrals', title: 'Work Referrals', Component: Referrals, Icon: FormatQuoteIcon },
+  { id: 'work-experience', title: 'Work Experience', Component: WorkExperience, Icon: WorkOutlineIcon, scrollToTop: true },
+  { id: 'contact', title: 'And now what', Component: Contact, Icon: ForumOutlinedIcon, scrollToTop: true },
 ];
 
 export const sectionNumber = (index: number) =>

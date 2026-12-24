@@ -3,11 +3,13 @@ import { SxProps, Theme } from '@mui/material';
 type Key = 'container' | 'fab' | 'icon';
 
 export const styles: Record<Key, SxProps<Theme>> = {
-  container: {
+  container: (theme: Theme) => ({
     position: 'fixed',
     bottom: '16px',
     right: '50%',
-  },
+    // The section links are shown instead, and the button would cover the content above them.
+    [theme.breakpoints.down('md')]: { display: 'none' },
+  }),
   fab: (theme: Theme) => ({
     minHeight: '25px',
     width: 'auto',

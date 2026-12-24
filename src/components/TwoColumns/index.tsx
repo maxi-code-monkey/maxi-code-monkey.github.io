@@ -4,6 +4,7 @@ import { Box } from "@mui/material";
 import MainInfo from "../../modules/MainInfo";
 
 import ScrollToTop from "../../components/ScrollToTop";
+import SectionNav from "../../components/SectionNav";
 import {
   SectionDeclaration,
   sectionNumber,
@@ -11,12 +12,15 @@ import {
 } from "../../constants/sections";
 
 import { styles } from './styles';
+import { useSectionScroll } from './useSectionScroll';
 
 interface Props {
   sections?: SectionDeclaration[];
 }
 
 const TwoColumns = ({ sections = defaultSections }: Props) => {
+  const { scrollerRef, compact, currentId, goTo } = useSectionScroll(sections);
+
   const rendered = sections.map((section, index) => {
     const { id, title, Component, className } = section;
     const element = (
@@ -53,9 +57,10 @@ const TwoColumns = ({ sections = defaultSections }: Props) => {
   return (
     <Box className='two-columns-container' sx={styles.twoColumnsContainer}>
       <Box className='left-column' sx={styles.leftColumn}>
-        <MainInfo />
+        <MainInfo compact={compact} />
       </Box>
-      <Box className='right-column' sx={styles.rightColumn} component={'div'}>
+      <SectionNav sections={sections} currentId={currentId} onSelect={goTo} />
+      <Box ref={scrollerRef} className='right-column' sx={styles.rightColumn} component={'div'}>
         {children}
       </Box>
     </Box>
