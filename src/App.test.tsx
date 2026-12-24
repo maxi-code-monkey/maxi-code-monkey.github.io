@@ -4,6 +4,11 @@ import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import App from "./App";
 
+const expectPlainLink = (link: HTMLElement) => {
+  expect(within(link).queryByRole("button")).not.toBeInTheDocument();
+  expect(link.closest("button")).toBeNull();
+};
+
 describe("App", () => {
   it("renders the profile heading and the four section titles", () => {
     render(<App />);
@@ -51,6 +56,58 @@ describe("App", () => {
     expect(screen.getAllByText(/Senior Web Developer/)).toHaveLength(2);
   });
 
+  it("introduces Maxi with a headline that reads as one sentence, and a line of facts", () => {
+    const { container } = render(<App />);
+
+    // Each word of the headline is its own element, so look at whole paragraphs.
+    const paragraphs = Array.from(container.querySelectorAll("#about p")).map(
+      (paragraph) => paragraph.textContent
+    );
+
+    expect(paragraphs).toContain(
+      "Hi, I'm Maxi. I build web apps from idea to launch."
+    );
+    expect(paragraphs).toContain(
+      "Senior Web Developer, writing software since 2011 and working mainly with ReactJS since 2016."
+    );
+  });
+
+  it("offers scheduling a meeting as a link that opens in a new tab", () => {
+    render(<App />);
+
+    const link = screen.getByRole("link", {
+      name: "Schedule a meeting (opens in a new tab)",
+    });
+
+    expect(link).toHaveAttribute(
+      "href",
+      "https://calendly.com/maxi-gomez-tumini/30min"
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+    expectPlainLink(link);
+  });
+
+  it("offers the resume as a link that downloads it under a clear name", () => {
+    render(<App />);
+
+    const link = screen.getByRole("link", { name: "Download my resume (PDF)" });
+
+    expect(link).toHaveAttribute("href", expect.stringMatching(/\.pdf$/));
+    expect(link).toHaveAttribute("download", "Maximiliano_Gomez.pdf");
+    expect(link).not.toHaveAttribute("target");
+    expectPlainLink(link);
+  });
+
+  it("keeps the hero's illustration out of the accessibility tree", () => {
+    render(<App />);
+
+    ["Idea", "Design", "Build", "Launch", "Live"].forEach((label) => {
+      expect(
+        screen.getByText(label).closest('[aria-hidden="true"]')
+      ).not.toBeNull();
+    });
+  });
+
   it("points every email link at the profile addresses", () => {
     render(<App />);
 
@@ -66,6 +123,23 @@ describe("App", () => {
     ]);
   });
 
+  it("opens email links without a new tab", () => {
+    render(<App />);
+
+    const emailLinks = screen
+      .getAllByRole("link")
+      .filter((link) => link.getAttribute("href")?.startsWith("mailto:"));
+
+    expect(emailLinks).toHaveLength(3);
+    emailLinks.forEach((link) => expect(link).not.toHaveAttribute("target"));
+  });
+
+  it("offers Say Hello! as a link, with no button inside or around it", () => {
+    render(<App />);
+
+    expectPlainLink(screen.getByRole("link", { name: "Say Hello!" }));
+  });
+
   it("derives years of experience from the start year", () => {
     jest.useFakeTimers().setSystemTime(new Date("2030-06-15"));
     try {
@@ -75,7 +149,7 @@ describe("App", () => {
         screen.getByText(/as a Software Engineer for 19 years now/)
       ).toBeInTheDocument();
       expect(screen.getByText(/for the last 14 years/)).toBeInTheDocument();
-      expect(screen.getByText(/ever since 2011/)).toBeInTheDocument();
+      expect(screen.getByText(/writing software since 2011/)).toBeInTheDocument();
       expect(screen.getByText(/back in 2011\. 5 years later/)).toBeInTheDocument();
     } finally {
       jest.useRealTimers();

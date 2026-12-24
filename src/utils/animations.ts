@@ -39,3 +39,18 @@ const STAGGER_MAX_STEPS = 3;
 // don't wait noticeably once they scroll into view.
 export const staggerDelay = (index: number) =>
   `${Math.min(index, STAGGER_MAX_STEPS) * STAGGER_STEP_MS}ms`;
+
+export const fadeIn = fadeInKeyframes;
+
+// Turns text to its own colour, starting from its parent's.
+export const highlight = keyframes`from { color: inherit; }`;
+
+// For a sequence that plays once and settles on the element's own styles. Set `animationDelay`
+// on the element to place it in the sequence: `backwards` holds the first keyframe until then.
+// With reduced motion and in print there is no animation, only the settled state.
+export const playOnce = (animation: ReturnType<typeof keyframes>, seconds: number) => ({
+  animation: `${animation} ${seconds}s cubic-bezier(0.2, 0.8, 0.2, 1) backwards`,
+  '@media print, (prefers-reduced-motion: reduce)': { animation: 'none' },
+});
+
+export const startAt = (seconds: number) => ({ animationDelay: `${seconds}s` });

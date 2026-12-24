@@ -15,11 +15,7 @@ const Contact = ({ id, number, title }: SectionProps) => (
     <Typography sx={styles.message} variant="body1">
       Whether you have a question, you want to say hi, you have any feedback or comments, reach out and I´ll do my best to answer back.
     </Typography>
-    <BodyButton
-      text="Say Hello!"
-      isALink
-      linkHref={mailto(profile.emails.live)}
-    />
+    <BodyButton text="Say Hello!" href={mailto(profile.emails.live)} />
   </Box>
 );
 
