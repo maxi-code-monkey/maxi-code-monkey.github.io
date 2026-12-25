@@ -61,7 +61,7 @@ Maxi Gomez's portfolio: a single page built with Create React App, TypeScript an
 - The theme's h1–h3 sizes sit in media queries that beat `sx`. A heading with its own size needs `variant="inherit"` and `component`.
 - Dialogs render outside `ScopedCssBaseline`, so they set their own font and `border-box`.
 - Entrances use `fadeInUp`, or `fadeIn` in the sections, with `useInView`. Sequences that play once use `playOnce` and `startAt`, with the finished state as the element's own styles. Self-starting motion ends within 5 seconds.
-- Support `prefers-reduced-motion` (`src/constants/media-queries.ts`) and print in anything that moves or hides content. Browsers leave out backgrounds in print, so text must be readable without them.
+- `AppContext` finishes every animation before printing, because Firefox ignores print styles for them. Support `prefers-reduced-motion` (`src/constants/media-queries.ts`) and print in anything that moves or hides content. Browsers leave out backgrounds in print, so text must be readable without them.
 
 ## Tests
 

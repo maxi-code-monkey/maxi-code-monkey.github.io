@@ -24,8 +24,12 @@ export const styles: Record<Key, SxProps<Theme>> = {
     '&[aria-pressed="true"]': {
       backgroundColor: theme.palette.text.primary,
       color: theme.palette.background.default,
-      // Browsers leave the background out.
-      '@media print': { color: theme.palette.text.primary, textDecoration: 'underline' },
+      // Browsers leave the background out, unless the visitor asks for it.
+      '@media print': {
+        color: theme.palette.text.primary,
+        backgroundColor: 'transparent',
+        textDecoration: 'underline',
+      },
     },
     '&:focus-visible': {
       outline: `2px solid ${theme.palette.text.disabled}`,

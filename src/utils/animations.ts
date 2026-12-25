@@ -62,3 +62,15 @@ export const playOnce = (animation: ReturnType<typeof keyframes>, seconds: numbe
 });
 
 export const startAt = (seconds: number) => ({ animationDelay: `${seconds}s` });
+
+/**
+ * Takes every animation to its end, the settled state. Firefox prints them as they are at that
+ * moment, whatever the print styles say: halfway, or on the first frame if they haven't started.
+ */
+export const finishAnimations = () => {
+  // jsdom has no `getAnimations`.
+  document.getAnimations?.().forEach((animation) => {
+    // One that never ends can't be finished.
+    if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
+  });
+};

@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { ScopedCssBaseline } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import { OTHER_MODE, ThemeMode } from "../constants/theme";
+import { finishAnimations } from "../utils/animations";
 import { getTheme } from "../utils/theme";
 import { applyToDocument, readSavedMode, saveMode, skipTransitions } from "../utils/themeMode";
 import { ThemeModeContext } from "./ThemeModeContext";
@@ -29,7 +30,10 @@ const AppContext = ({ children }: Props) => {
       skipTransitions();
       flushSync(() => setIsPrinting(value));
     };
-    const handleBeforePrint = () => setPrinting(true);
+    const handleBeforePrint = () => {
+      setPrinting(true);
+      finishAnimations();
+    };
     const handleAfterPrint = () => setPrinting(false);
 
     window.addEventListener("beforeprint", handleBeforePrint);

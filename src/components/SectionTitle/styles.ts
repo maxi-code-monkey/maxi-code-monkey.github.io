@@ -38,7 +38,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     borderColor: theme.palette.success.main,
     backgroundColor: theme.palette.success.main,
     color: theme.palette.background.default,
-    // Browsers leave the background out.
-    '@media print': { color: theme.palette.success.main },
+    // Browsers leave the background out, unless the visitor asks for it.
+    '@media print': { color: theme.palette.success.main, backgroundColor: 'transparent' },
   }),
 };
