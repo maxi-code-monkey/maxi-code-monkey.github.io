@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import type { AppTheme } from '../constants/personal-projects';
+import type { AppTheme } from '../modules/PersonalProjects/types';
 
 import { useBackToClose } from './useBackToClose';
 

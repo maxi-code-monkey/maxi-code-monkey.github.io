@@ -4,11 +4,12 @@ import { Box } from '@mui/material';
 import ProjectCard from '../../components/ProjectCard';
 import ProjectPoster from '../../components/ProjectPoster';
 import SectionTitle from '../../components/SectionTitle';
-import { personalProjects, PersonalProject } from '../../constants/personal-projects';
+import { personalProjects } from '../../constants/personal-projects';
 import type { SectionProps } from '../../constants/sections';
 
 import { cardSizes } from './cardSizes';
 import { styles } from './styles';
+import type { PersonalProject } from './types';
 
 interface Props extends SectionProps {
   /** In order of importance. */
