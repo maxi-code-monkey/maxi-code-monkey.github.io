@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
-import { groupStack } from '../../constants/tech-groups';
+import { groupStack } from '../../utils/techGroups';
 import Pill from '../Pill';
 
 import { styles } from './styles';

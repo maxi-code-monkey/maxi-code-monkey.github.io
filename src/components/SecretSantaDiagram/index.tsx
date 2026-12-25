@@ -1,11 +1,10 @@
 import React, { useId } from 'react';
 import { Box } from '@mui/material';
 
-import { Arrangement, NODE_HEIGHT, tall, wide } from './arrangements';
-import { styles } from './styles';
+import { DESCRIPTION, NODE_HEIGHT, tall, wide } from '../../constants/secret-santa-diagram';
 
-const DESCRIPTION =
-  'Architecture: the browser calls the API, which checks who is asking through Google sign-in and calls the services. The services hold the rules and secrecy, and are the only part that talks to Postgres, Gmail and link previews.';
+import { styles } from './styles';
+import type { Arrangement } from './types';
 
 const Drawing = ({ viewBox, nodes, arrows }: Arrangement) => {
   // Both drawings are in the page at once, so each needs its own arrowhead.

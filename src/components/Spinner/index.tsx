@@ -1,12 +1,13 @@
 import React from 'react';
+import { Box } from '@mui/material';
 import CircularProgress from '@mui/material/CircularProgress';
 
-const Spinner = () => {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '90vh', justifyContent: 'center', alignItems: 'center' }}>
-      <CircularProgress />
-    </div>
-  );
-};
+import { styles } from './styles';
+
+const Spinner = () => (
+  <Box sx={styles.container}>
+    <CircularProgress />
+  </Box>
+);
 
 export default Spinner;

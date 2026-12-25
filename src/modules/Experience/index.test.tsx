@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import WorkExperience from '.';
 import { WorkExperiences } from '../../constants/work-experiences';
 import { personalProjects } from '../../constants/personal-projects';
-import { groupStack } from '../../constants/tech-groups';
+import { groupStack } from '../../utils/techGroups';
 
 const renderSection = () =>
   render(<WorkExperience id="work-experience" number="03." title="Work Experience" />);

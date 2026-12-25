@@ -11,9 +11,12 @@ import AddWish from '../assets/video/secret-santa/add-wish.mp4';
 import CreateEvent from '../assets/video/secret-santa/create-event.mp4';
 import RunDraw from '../assets/video/secret-santa/run-draw.mp4';
 import SecretSantaDiagram from '../components/SecretSantaDiagram';
+import type { Media } from '../components/CaseStudy/types';
 import type { AppTheme, PersonalProject } from '../modules/PersonalProjects/types';
 
 export const APP_THEME_LABELS: Record<AppTheme, string> = { night: 'Night', day: 'Day' };
+
+export const MEDIA_LABELS: Record<Media, string> = { images: 'Images', videos: 'Videos' };
 
 /** In order of importance: the first gets the most room in the page. */
 export const personalProjects: PersonalProject[] = [

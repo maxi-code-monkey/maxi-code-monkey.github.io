@@ -2,14 +2,7 @@
 import { Button } from '@mui/material';
 import React from 'react';
 
-interface Props {
-  children?: React.ReactNode;
-  onReset?: () => void;
-}
-
-interface State {
-  error: Error | null;
-}
+import type { Props, State } from './types';
 
 export default class ErrorBoundary extends React.Component<Props, State> {
   public state: State = { error: null };

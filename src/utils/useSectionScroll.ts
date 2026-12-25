@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-import type { SectionDeclaration } from '../../constants/sections';
+import { PREFERS_REDUCED_MOTION } from '../constants/media-queries';
+import type { SectionDeclaration } from '../constants/sections';
 
 // The gap between the two keeps the header from flickering when scrolling stops near the top.
 const COMPACT_ABOVE = 16;
@@ -101,7 +102,7 @@ export const useSectionScroll = (sections: SectionDeclaration[]) => {
 
       const titleTop =
         title.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const reducedMotion = window.matchMedia?.(PREFERS_REDUCED_MOTION).matches;
       scroller.scrollTo({
         // All the way up for the first section, so that the full header comes back.
         top: id === sections[0].id ? 0 : titleTop - TITLE_OFFSET,

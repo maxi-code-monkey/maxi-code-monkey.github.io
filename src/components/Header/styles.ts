@@ -1,6 +1,7 @@
 import { SxProps, Theme } from '@mui/material';
 
 import { CONTENT_PADDING_X } from '../../constants/layout';
+import { REDUCED_MOTION } from '../../constants/media-queries';
 import { fadeInUp } from '../../utils/animations';
 
 type Key = 'sectionContainer' | 'name' | 'workTitle' | 'avatarContainer' | 'avatar' | 'link' | 'linksContainer';
@@ -13,7 +14,7 @@ const COMPACT = '.compact &&';
 
 const resize = (theme: Theme, properties: string[]) => ({
   transition: theme.transitions.create(properties, { duration: theme.transitions.duration.short }),
-  '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+  [REDUCED_MOTION]: { transition: 'none' },
 });
 
 // Hidden visually, still in the accessibility tree.
@@ -28,7 +29,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     ...fadeInUp,
     ...resize(theme, ['padding-top', 'padding-bottom']),
     // Both of the above set this query, and the last one would win.
-    '@media (prefers-reduced-motion: reduce)': { animation: 'none', transition: 'none' },
+    [REDUCED_MOTION]: { animation: 'none', transition: 'none' },
     position: 'relative',
     display: 'grid',
     alignItems: 'center',

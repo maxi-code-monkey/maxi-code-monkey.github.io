@@ -1,10 +1,10 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
+import { REDUCED_MOTION } from '../../constants/media-queries';
+
 import type { CardSize } from './types';
 
 type Key = 'card' | 'image' | 'content' | 'name' | 'open' | 'text' | 'link' | 'themeSwitch';
-
-const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 /** How opaque the shade is where the text starts. Below 0.8, a white screenshot shows through too much. */
 const SHADE = 0.88;

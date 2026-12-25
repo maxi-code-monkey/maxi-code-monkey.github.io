@@ -1,5 +1,5 @@
 import { SxProps, Theme } from '@mui/material';
-import type { ButtonSize } from '.';
+import type { ButtonSize } from './types';
 
 const base = (theme: Theme) => ({
   textTransform: 'none',

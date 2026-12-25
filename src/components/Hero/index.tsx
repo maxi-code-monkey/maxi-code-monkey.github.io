@@ -4,25 +4,15 @@ import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import DownloadIcon from '@mui/icons-material/Download';
 
 import Pdf from '../../assets/pdf/Maximiliano_Gomez.pdf';
-import { firstName, profile } from '../../constants/profile';
+import { HEADLINE, HIGHLIGHT_DELAY, WORD_STEP } from '../../constants/hero';
+import { STAGES } from '../../constants/launch-illustration';
+import { profile } from '../../constants/profile';
 import { startAt } from '../../utils/animations';
 import BodyButton from '../BodyButton';
 import LaunchIllustration from '../LaunchIllustration';
-import { STAGES } from '../LaunchIllustration/stages';
 import { styles } from './styles';
 
-const WORD_STEP = 0.05;
-// Lets a word settle before it changes colour.
-const HIGHLIGHT_DELAY = 0.3;
-
-// A part with a stage is highlighted when that stage of the illustration starts.
-const headline: { text: string; stage?: keyof typeof STAGES }[] = [
-  { text: `Hi, I'm ${firstName}. I build web apps from` },
-  { text: 'idea', stage: 'Idea' },
-  { text: 'to' },
-  { text: 'launch.', stage: 'Launch' },
-];
-const words = headline.flatMap(({ text, stage }) =>
+const words = HEADLINE.flatMap(({ text, stage }) =>
   text.split(' ').map((word) => ({ word, stage }))
 );
 

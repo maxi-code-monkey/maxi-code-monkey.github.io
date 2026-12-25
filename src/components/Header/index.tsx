@@ -7,7 +7,8 @@ import { ReactComponent as LinkedinIcon } from '../../assets/svg/linkedin-40.svg
 import { ReactComponent as OutlookIcon } from '../../assets/svg/outlook-40.svg';
 import { ReactComponent as GmailIcon } from '../../assets/svg/gmail-40.svg';
 
-import { profile, mailto } from '../../constants/profile';
+import { profile } from '../../constants/profile';
+import { mailto } from '../../utils/profile';
 import { styles } from './styles';
 
 interface Props {
