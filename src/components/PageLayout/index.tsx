@@ -5,12 +5,12 @@ import Header from "../Header";
 import SectionNav from "../SectionNav";
 import {
   SectionDeclaration,
-  sectionNumber,
   sections as defaultSections,
 } from "../../constants/sections";
+import { sectionNumber } from "../../utils/sections";
+import { useSectionScroll } from "../../utils/useSectionScroll";
 
 import { styles } from './styles';
-import { useSectionScroll } from './useSectionScroll';
 
 interface Props {
   sections?: SectionDeclaration[];

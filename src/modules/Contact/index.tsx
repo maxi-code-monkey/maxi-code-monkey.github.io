@@ -3,7 +3,8 @@ import { Box, Typography } from '@mui/material';
 import BodyButton from '../../components/BodyButton';
 import type { SectionProps } from '../../constants/sections';
 import SectionTitle from '../../components/SectionTitle';
-import { profile, mailto } from '../../constants/profile';
+import { profile } from '../../constants/profile';
+import { mailto } from '../../utils/profile';
 import { styles } from './styles';
 
 const Contact = ({ id, number, title }: SectionProps) => (

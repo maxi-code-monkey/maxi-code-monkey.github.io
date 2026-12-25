@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-import type { SectionDeclaration } from '../../constants/sections';
+import type { SectionDeclaration } from '../constants/sections';
 
 // The gap between the two keeps the header from flickering when scrolling stops near the top.
 const COMPACT_ABOVE = 16;

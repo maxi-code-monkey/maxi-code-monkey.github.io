@@ -5,7 +5,8 @@ import type { SectionProps } from '../../constants/sections';
 import SectionTitle from '../../components/SectionTitle';
 import InlineTypography from '../../components/InlineTypography';
 
-import { profile, yearsSince } from '../../constants/profile';
+import { profile } from '../../constants/profile';
+import { yearsSince } from '../../utils/profile';
 import { styles } from './styles';
 import Hero from '../../components/Hero';
 
