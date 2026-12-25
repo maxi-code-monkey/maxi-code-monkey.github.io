@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
-import type { ScreenRecording } from '../../constants/personal-projects';
+import type { ScreenRecording } from '../../modules/PersonalProjects/types';
 
 import { styles } from './styles';
 

@@ -1,6 +1,6 @@
 import { SxProps, Theme } from '@mui/material';
 
-import { screenFrame } from '../../utils/screenFrame';
+import { screenFrame } from '../../utils/personalProjects';
 
 type Key = 'image';
 

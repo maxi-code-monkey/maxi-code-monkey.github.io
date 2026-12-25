@@ -1,7 +1,8 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Box, Dialog, Typography, useMediaQuery } from '@mui/material';
 
-import type { AppTheme, PersonalProject } from '../../constants/personal-projects';
+import type { AppTheme, PersonalProject, ProjectScreen } from '../../modules/PersonalProjects/types';
+import { hasTwoLooks } from '../../utils/personalProjects';
 import AppThemeSwitch from '../AppThemeSwitch';
 import BodyButton from '../BodyButton';
 import NewTabLink from '../NewTabLink';
@@ -35,6 +36,8 @@ const Content = ({ project, titleId, onClose, appTheme, onAppThemeChange }: Cont
   // Starts over each time the case study opens, since closing it removes this content.
   const [media, setMedia] = useState<Media>('images');
   const showsVideos = media === 'videos';
+  const hasThemes = hasTwoLooks(project);
+  const hasVideos = screens.some(({ video }: ProjectScreen) => video);
   const lastPlayed = useRef<HTMLVideoElement | null>(null);
 
   const handlePlay = ({ currentTarget }: React.SyntheticEvent<HTMLVideoElement>) => {
@@ -79,15 +82,24 @@ const Content = ({ project, titleId, onClose, appTheme, onAppThemeChange }: Cont
           </div>
           <TechStack stack={stack} />
         </Box>
-        <Box sx={styles.switches}>
-          {/* Each video has one theme only. Hidden rather than removed, so that nothing moves. */}
-          <Box sx={showsVideos ? styles.hidden : undefined}>
-            <AppThemeSwitch value={appTheme} onChange={onAppThemeChange} />
+        {(hasThemes || hasVideos) && (
+          <Box sx={styles.switches}>
+            {hasThemes && (
+              // Each video has one theme only. Hidden rather than removed, so that nothing moves.
+              <Box sx={showsVideos ? styles.hidden : undefined}>
+                <AppThemeSwitch value={appTheme} onChange={onAppThemeChange} />
+              </Box>
+            )}
+            {hasVideos && (
+              <OptionSwitch
+                label="Media"
+                options={MEDIA_LABELS}
+                value={media}
+                onChange={setMedia}
+              />
+            )}
           </Box>
-          {screens.some(({ video }) => video) && (
-            <OptionSwitch label="Media" options={MEDIA_LABELS} value={media} onChange={setMedia} />
-          )}
-        </Box>
+        )}
         <Box sx={styles.screens}>
           {screens.map((screen) => {
             const video = showsVideos ? screen.video : undefined;

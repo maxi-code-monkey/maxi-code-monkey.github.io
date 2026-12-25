@@ -1,5 +1,3 @@
-import React from 'react';
-
 import EventDay from '../assets/img/secret-santa/event-day.jpg';
 import EventNight from '../assets/img/secret-santa/event-night.jpg';
 import InvitationDay from '../assets/img/secret-santa/invitation-day.jpg';
@@ -13,56 +11,17 @@ import AddWish from '../assets/video/secret-santa/add-wish.mp4';
 import CreateEvent from '../assets/video/secret-santa/create-event.mp4';
 import RunDraw from '../assets/video/secret-santa/run-draw.mp4';
 import SecretSantaDiagram from '../components/SecretSantaDiagram';
-
-/** Which of the project's own looks its screenshots show. */
-export type AppTheme = 'night' | 'day';
+import type { AppTheme, PersonalProject } from '../modules/PersonalProjects/types';
 
 export const APP_THEME_LABELS: Record<AppTheme, string> = { night: 'Night', day: 'Day' };
 
-/** A short recording without sound. */
-export interface ScreenRecording {
-  /** MP4 (H.264), 1280 × 800. Its first frame is what shows before it plays. */
-  src: string;
-  caption: string;
-  /** What happens in it, for people who can't see it. */
-  description: string;
-}
-
-export interface ProjectScreen {
-  label: string;
-  /** Describes the screen, without naming the theme. */
-  alt: string;
-  /** Images are 1280 × 800 or larger, in that ratio. */
-  night: string;
-  day: string;
-  /** Takes the screen's place when the visitor chooses videos. */
-  video?: ScreenRecording;
-}
-
-export interface PersonalProject {
-  name: string;
-  year: string;
-  url: string;
-  /** Adds a "Source" link to the case study. */
-  sourceUrl?: string;
-  /** Shown in the poster and in the case study. */
-  summary: string;
-  /** Who uses it. Only in the case study. */
-  usage?: string;
-  stack: string[];
-  decisions: { title: string; text: string }[];
-  built: string;
-  screens: ProjectScreen[];
-  /** Index in `screens` of the one the poster shows. */
-  posterScreen: number;
-  Diagram?: React.ComponentType;
-}
-
+/** In order of importance: the first gets the most room in the page. */
 export const personalProjects: PersonalProject[] = [
   {
     name: 'Secret Santa',
     year: '2026',
     url: 'https://maxi-secret-santa.vercel.app/',
+    tagline: 'Gift exchanges where nobody sees who got whom.',
     summary:
       'A gift exchange app for families and friends: create an event, invite people by email, share wishlists and let the app draw the names. Nobody sees who got whom, not even the organizer.',
     usage: "Built for my family's gift exchange, with 10 to 12 people.",
@@ -134,6 +93,7 @@ export const personalProjects: PersonalProject[] = [
       },
     ],
     posterScreen: 3,
+    posterFocus: '72% 40%',
     Diagram: SecretSantaDiagram,
   },
 ];
