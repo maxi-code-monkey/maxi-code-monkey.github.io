@@ -8,12 +8,25 @@ import NewEventDay from '../assets/img/secret-santa/new-event-day.jpg';
 import NewEventNight from '../assets/img/secret-santa/new-event-night.jpg';
 import WishlistDay from '../assets/img/secret-santa/wishlist-day.jpg';
 import WishlistNight from '../assets/img/secret-santa/wishlist-night.jpg';
+import AcceptInvitation from '../assets/video/secret-santa/accept-invitation.mp4';
+import AddWish from '../assets/video/secret-santa/add-wish.mp4';
+import CreateEvent from '../assets/video/secret-santa/create-event.mp4';
+import RunDraw from '../assets/video/secret-santa/run-draw.mp4';
 import SecretSantaDiagram from '../components/SecretSantaDiagram';
 
 /** Which of the project's own looks its screenshots show. */
 export type AppTheme = 'night' | 'day';
 
 export const APP_THEME_LABELS: Record<AppTheme, string> = { night: 'Night', day: 'Day' };
+
+/** A short recording without sound. */
+export interface ScreenRecording {
+  /** MP4 (H.264), 1280 × 800. Its first frame is what shows before it plays. */
+  src: string;
+  caption: string;
+  /** What happens in it, for people who can't see it. */
+  description: string;
+}
 
 export interface ProjectScreen {
   label: string;
@@ -22,6 +35,8 @@ export interface ProjectScreen {
   /** Images are 1280 × 800 or larger, in that ratio. */
   night: string;
   day: string;
+  /** Takes the screen's place when the visitor chooses videos. */
+  video?: ScreenRecording;
 }
 
 export interface PersonalProject {
@@ -74,24 +89,48 @@ export const personalProjects: PersonalProject[] = [
         alt: 'A postcard inviting Juan to Family Christmas',
         night: InvitationNight,
         day: InvitationDay,
+        video: {
+          src: AcceptInvitation,
+          caption: 'Accepting an invitation',
+          description:
+            'Juan opens the postcard from Maria, presses Accept and lands on the Family Christmas event',
+        },
       },
       {
         label: 'New event',
         alt: 'A new event written as a letter, with its date and budget filled in',
         night: NewEventNight,
         day: NewEventDay,
+        video: {
+          src: CreateEvent,
+          caption: 'Creating an event',
+          description:
+            'Maria fills in the letter with a name, a date, a budget and two guests, then seals it and sees the new event',
+        },
       },
       {
         label: 'Event details',
         alt: 'The Family Christmas event, with its letter and everyone invited',
         night: EventNight,
         day: EventDay,
+        video: {
+          src: RunDraw,
+          caption: 'Running the draw',
+          description:
+            'Maria runs the draw for seven people, confirms it, and reveals that they give to Grandma Rosa',
+        },
       },
       {
         label: 'Wishlist',
         alt: 'A wishlist shown as wrapped gifts under a Christmas tree',
         night: WishlistNight,
         day: WishlistDay,
+        video: {
+          src: AddWish,
+          caption: 'Adding a wish',
+          description:
+            'Maria writes a wish for a pottery class on the tag and wraps it, and a new gift drops under the tree',
+        },
       },
     ],
     posterScreen: 3,
