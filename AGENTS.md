@@ -19,7 +19,9 @@ Maxi Gomez's portfolio: a single page built with Create React App, TypeScript an
   - `index.tsx`: the component.
   - `styles.ts`: its styles, if it has any of its own.
   - `types.ts`: once it needs more than one type or interface. A single one, usually `Props`, stays in `index.tsx`.
-- `src/utils/*`: every helper function and custom hook. Group them by subject when possible, as `personalProjects.ts` does, instead of one file per function.
+- `src/utils/*`: every custom hook and helper function:
+  - Custom hooks: one file each, named after the hook, as `useInView.ts`.
+  - Helper functions: grouped by subject when possible, as in `personalProjects.ts`.
 - `src/constants/*`: every constant and static value, grouped by subject. The site's content is here too, so change text and facts here, not in the markup:
   - `sections.ts`: the sections, in order. Position sets the displayed number.
   - `profile.ts`: name, role, emails, links and career start years. Years of experience are derived from it.
