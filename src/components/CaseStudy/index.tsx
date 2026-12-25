@@ -1,8 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Box, Dialog, Typography, useMediaQuery } from '@mui/material';
 
-import { hasTwoLooks } from '../../constants/personal-projects';
-import type { AppTheme, PersonalProject, ProjectScreen } from '../../modules/PersonalProjects/types';
+import { AppTheme, hasTwoLooks, PersonalProject, ProjectScreen } from '../../constants/personal-projects';
 import AppThemeSwitch from '../AppThemeSwitch';
 import BodyButton from '../BodyButton';
 import NewTabLink from '../NewTabLink';

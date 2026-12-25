@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import PersonalProjects from '.';
-import type { PersonalProject } from './types';
+import type { PersonalProject } from '../../constants/personal-projects';
 
 const facts = (name: string) => ({
   name,

@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { APP_THEME_LABELS } from '../../constants/personal-projects';
-import type { AppTheme } from '../../modules/PersonalProjects/types';
+import { APP_THEME_LABELS, AppTheme } from '../../constants/personal-projects';
 import OptionSwitch from '../OptionSwitch';
 
 interface Props {
