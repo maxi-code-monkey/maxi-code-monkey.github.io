@@ -1,14 +1,20 @@
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Box, Dialog, Typography, useMediaQuery } from '@mui/material';
 
 import type { AppTheme, PersonalProject } from '../../constants/personal-projects';
 import AppThemeSwitch from '../AppThemeSwitch';
 import BodyButton from '../BodyButton';
 import NewTabLink from '../NewTabLink';
+import OptionSwitch from '../OptionSwitch';
+import ScreenVideo from '../ScreenVideo';
 import Screenshot from '../Screenshot';
 import TechStack from '../TechStack';
 
 import { styles } from './styles';
+
+type Media = 'images' | 'videos';
+
+const MEDIA_LABELS: Record<Media, string> = { images: 'Images', videos: 'Videos' };
 
 interface ContentProps {
   project: PersonalProject;
@@ -26,6 +32,15 @@ const Content = ({ project, titleId, onClose, appTheme, onAppThemeChange }: Cont
   const { name, year, url, sourceUrl, summary, usage, stack, screens, decisions, built, Diagram } =
     project;
   const barRef = useRef<HTMLDivElement>(null);
+  // Starts over each time the case study opens, since closing it removes this content.
+  const [media, setMedia] = useState<Media>('images');
+  const showsVideos = media === 'videos';
+  const lastPlayed = useRef<HTMLVideoElement | null>(null);
+
+  const handlePlay = ({ currentTarget }: React.SyntheticEvent<HTMLVideoElement>) => {
+    if (lastPlayed.current !== currentTarget) lastPlayed.current?.pause();
+    lastPlayed.current = currentTarget;
+  };
 
   // The dialog itself, so that its name is announced and the arrow keys scroll it. Left alone,
   // MUI focuses the element around it, which does neither.
@@ -64,18 +79,31 @@ const Content = ({ project, titleId, onClose, appTheme, onAppThemeChange }: Cont
           </div>
           <TechStack stack={stack} />
         </Box>
-        <Box sx={styles.themeSwitch}>
-          <AppThemeSwitch value={appTheme} onChange={onAppThemeChange} />
+        <Box sx={styles.switches}>
+          {/* Each video has one theme only. Hidden rather than removed, so that nothing moves. */}
+          <Box sx={showsVideos ? styles.hidden : undefined}>
+            <AppThemeSwitch value={appTheme} onChange={onAppThemeChange} />
+          </Box>
+          {screens.some(({ video }) => video) && (
+            <OptionSwitch label="Media" options={MEDIA_LABELS} value={media} onChange={setMedia} />
+          )}
         </Box>
         <Box sx={styles.screens}>
-          {screens.map((screen) => (
-            <Box key={screen.label} component="figure" sx={styles.screen}>
-              <Screenshot screen={screen} appTheme={appTheme} />
-              <Box component="figcaption" sx={styles.caption}>
-                {screen.label}
+          {screens.map((screen) => {
+            const video = showsVideos ? screen.video : undefined;
+            return (
+              <Box key={screen.label} component="figure" sx={styles.screen}>
+                {video ? (
+                  <ScreenVideo video={video} onPlay={handlePlay} />
+                ) : (
+                  <Screenshot screen={screen} appTheme={appTheme} />
+                )}
+                <Box component="figcaption" sx={styles.caption}>
+                  {video ? video.caption : screen.label}
+                </Box>
               </Box>
-            </Box>
-          ))}
+            );
+          })}
         </Box>
         <Box sx={styles.architecture}>
           <Box sx={styles.decisions}>

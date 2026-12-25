@@ -1,9 +1,10 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
-type Key = 'image';
+type Key = 'frame';
 
 export const styles: Record<Key, SxProps<Theme>> = {
-  image: (theme: Theme) => ({
+  /** Screenshots and videos share it, so that one can take the other's place. */
+  frame: (theme: Theme) => ({
     display: 'block',
     width: '100%',
     aspectRatio: '1280 / 800',

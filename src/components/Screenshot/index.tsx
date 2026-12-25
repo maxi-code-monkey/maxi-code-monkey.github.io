@@ -16,7 +16,7 @@ const Screenshot = ({ screen, appTheme }: Props) => (
     component="img"
     src={screen[appTheme]}
     alt={`${screen.alt} (${APP_THEME_LABELS[appTheme]} theme)`}
-    sx={styles.image}
+    sx={styles.frame}
   />
 );
 

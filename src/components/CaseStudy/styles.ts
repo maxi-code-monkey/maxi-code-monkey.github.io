@@ -12,7 +12,8 @@ type Key =
   | 'introduction'
   | 'summary'
   | 'usage'
-  | 'themeSwitch'
+  | 'switches'
+  | 'hidden'
   | 'screens'
   | 'screen'
   | 'caption'
@@ -94,7 +95,14 @@ export const styles: Record<Key, SxProps<Theme>> = {
     lineHeight: 1.6,
     color: theme.palette.text.secondary,
   }),
-  themeSwitch: { display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' },
+  switches: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: '0.75rem 1rem',
+    marginBottom: '1rem',
+  },
+  hidden: { visibility: 'hidden' },
   screens: {
     display: 'grid',
     gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },

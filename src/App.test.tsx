@@ -1,7 +1,7 @@
 /* Section wrappers expose only an id (no landmark role), so these tests query by it. */
 /* eslint-disable testing-library/no-node-access, testing-library/no-container */
 import React from "react";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 
@@ -353,6 +353,122 @@ describe("App", () => {
       expect(
         screen.getByRole("img", { name: /^A wishlist .*\(Night theme\)$/ })
       ).toBeInTheDocument();
+    });
+
+    describe("videos", () => {
+      const VIDEOS = [
+        /^Juan opens the postcard/,
+        /^Maria fills in the letter/,
+        /^Maria runs the draw/,
+        /^Maria writes a wish/,
+      ];
+
+      const captions = (dialog: HTMLElement) =>
+        within(dialog)
+          .getAllByRole("figure")
+          .map((figure) => figure.textContent);
+
+      const screenshots = (dialog: HTMLElement, theme: string) =>
+        within(dialog).queryAllByRole("img", { name: new RegExp(`\\(${theme} theme\\)$`) });
+
+      it("starts on images, with no video in the page", () => {
+        render(<App />);
+
+        const dialog = openCaseStudy();
+
+        const media = within(within(dialog).getByRole("group", { name: "Media" }));
+        expect(media.getByRole("button", { name: "Images" })).toHaveAttribute(
+          "aria-pressed",
+          "true"
+        );
+        expect(media.getByRole("button", { name: "Videos" })).toHaveAttribute(
+          "aria-pressed",
+          "false"
+        );
+        VIDEOS.forEach((name) => {
+          expect(screen.queryByLabelText(name)).not.toBeInTheDocument();
+        });
+      });
+
+      it("replaces the screenshots with videos that wait to be played", () => {
+        render(<App />);
+        const dialog = openCaseStudy();
+
+        userEvent.click(within(dialog).getByRole("button", { name: "Videos" }));
+
+        expect(captions(dialog)).toEqual([
+          "Accepting an invitation",
+          "Creating an event",
+          "Running the draw",
+          "Adding a wish",
+        ]);
+        VIDEOS.forEach((name) => {
+          const video = within(dialog).getByLabelText(name);
+          expect(video).toHaveAttribute("controls");
+          expect(video).toHaveAttribute("playsinline");
+          expect(video).not.toHaveAttribute("autoplay");
+        });
+        expect(screenshots(dialog, "Night")).toHaveLength(0);
+        expect(
+          within(dialog).queryByRole("group", { name: "Screenshot theme" })
+        ).not.toBeInTheDocument();
+      });
+
+      it("goes back to the screenshots in the theme chosen before", () => {
+        render(<App />);
+        const dialog = openCaseStudy();
+        userEvent.click(within(dialog).getByRole("button", { name: "Day" }));
+        userEvent.click(within(dialog).getByRole("button", { name: "Videos" }));
+
+        userEvent.click(within(dialog).getByRole("button", { name: "Images" }));
+
+        expect(captions(dialog)).toEqual([
+          "Invitation",
+          "New event",
+          "Event details",
+          "Wishlist",
+        ]);
+        expect(screenshots(dialog, "Day")).toHaveLength(4);
+        expect(within(dialog).getByRole("button", { name: "Day" })).toHaveAttribute(
+          "aria-pressed",
+          "true"
+        );
+      });
+
+      it("starts on images again when it is reopened", async () => {
+        render(<App />);
+        userEvent.click(
+          within(openCaseStudy()).getByRole("button", { name: "Videos" })
+        );
+        userEvent.keyboard("{esc}");
+        await expectClosed();
+
+        expect(screenshots(openCaseStudy(), "Night")).toHaveLength(4);
+      });
+
+      it("pauses a video when another one starts", () => {
+        // jsdom doesn't play media.
+        const paused: unknown[] = [];
+        const pause = jest
+          .spyOn(window.HTMLMediaElement.prototype, "pause")
+          .mockImplementation(function pauseVideo(this: HTMLMediaElement) {
+            paused.push(this);
+          });
+        render(<App />);
+        const dialog = openCaseStudy();
+        userEvent.click(within(dialog).getByRole("button", { name: "Videos" }));
+        const [first, second] = VIDEOS.map((name) =>
+          within(dialog).getByLabelText(name)
+        );
+
+        fireEvent.play(first);
+        fireEvent.play(first);
+        expect(paused).toEqual([]);
+
+        fireEvent.play(second);
+        expect(paused).toEqual([first]);
+        pause.mockRestore();
+      });
     });
   });
 
