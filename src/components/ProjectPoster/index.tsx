@@ -1,8 +1,8 @@
-import React, { useId, useState } from 'react';
+import React, { useId } from 'react';
 import { Box, Typography } from '@mui/material';
 
-import type { AppTheme, PersonalProject } from '../../constants/personal-projects';
-import { useBackToClose } from '../../utils/useBackToClose';
+import { hasTwoLooks, PersonalProject } from '../../constants/personal-projects';
+import { useCaseStudy } from '../../utils/useCaseStudy';
 import AppThemeSwitch from '../AppThemeSwitch';
 import BodyButton from '../BodyButton';
 import CaseStudy from '../CaseStudy';
@@ -19,27 +19,22 @@ interface Props {
 const ProjectPoster = ({ project }: Props) => {
   const { name, summary, url, screens, posterScreen } = project;
   const nameId = useId();
-  const [appTheme, setAppTheme] = useState<AppTheme>('night');
-  const [isOpen, open, close] = useBackToClose();
-
-  const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
-    // Safari doesn't focus a clicked button, and closing returns focus to whatever had it.
-    event.currentTarget.focus();
-    open();
-  };
+  const { appTheme, setAppTheme, openCaseStudy, caseStudyProps } = useCaseStudy();
 
   return (
     <Box component="article" aria-labelledby={nameId} sx={styles.poster}>
       <Box sx={styles.screenshot}>
-        <Screenshot screen={screens[posterScreen]} appTheme={appTheme} />
+        <Screenshot screen={screens[posterScreen]} appTheme={appTheme} isLazy />
       </Box>
       <Box sx={styles.nameRow}>
         <Typography id={nameId} component="h3" variant="inherit" sx={styles.name}>
           {name}
         </Typography>
-        <Box sx={styles.themeSwitch}>
-          <AppThemeSwitch value={appTheme} onChange={setAppTheme} />
-        </Box>
+        {hasTwoLooks(project) && (
+          <Box sx={styles.themeSwitch}>
+            <AppThemeSwitch value={appTheme} onChange={setAppTheme} />
+          </Box>
+        )}
       </Box>
       <Typography variant="body1" sx={styles.summary}>
         {summary}
@@ -50,17 +45,11 @@ const ProjectPoster = ({ project }: Props) => {
           ariaDescribedBy={nameId}
           buttonVariant="contained"
           size="MEDIUM"
-          onClick={handleOpen}
+          onClick={openCaseStudy}
         />
         <NewTabLink text={`Visit ${name}`} href={url} />
       </Box>
-      <CaseStudy
-        project={project}
-        isOpen={isOpen}
-        onClose={close}
-        appTheme={appTheme}
-        onAppThemeChange={setAppTheme}
-      />
+      <CaseStudy project={project} {...caseStudyProps} />
     </Box>
   );
 };

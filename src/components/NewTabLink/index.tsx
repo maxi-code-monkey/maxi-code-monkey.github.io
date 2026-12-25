@@ -7,15 +7,17 @@ import { styles } from './styles';
 interface Props {
   text: string;
   href: string;
+  /** Accessible name, when the text alone doesn't say where it goes. Starts with the text. */
+  label?: string;
 }
 
 /** Text link to another site. Its accessible name says that it opens in a new tab. */
-const NewTabLink = ({ text, href }: Props) => (
+const NewTabLink = ({ text, href, label = text }: Props) => (
   <Link
     href={href}
     target="_blank"
     rel="noreferrer"
-    aria-label={`${text} (opens in a new tab)`}
+    aria-label={`${label} (opens in a new tab)`}
     sx={styles.link}
   >
     {text}
