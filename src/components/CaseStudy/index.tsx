@@ -1,7 +1,9 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Box, Dialog, Typography, useMediaQuery } from '@mui/material';
 
-import type { AppTheme, PersonalProject, ProjectScreen } from '../../modules/PersonalProjects/types';
+import { PREFERS_REDUCED_MOTION } from '../../constants/media-queries';
+import { MEDIA_LABELS } from '../../constants/personal-projects';
+import type { ProjectScreen } from '../../modules/PersonalProjects/types';
 import { hasTwoLooks } from '../../utils/personalProjects';
 import AppThemeSwitch from '../AppThemeSwitch';
 import BodyButton from '../BodyButton';
@@ -12,22 +14,7 @@ import Screenshot from '../Screenshot';
 import TechStack from '../TechStack';
 
 import { styles } from './styles';
-
-type Media = 'images' | 'videos';
-
-const MEDIA_LABELS: Record<Media, string> = { images: 'Images', videos: 'Videos' };
-
-interface ContentProps {
-  project: PersonalProject;
-  titleId: string;
-  onClose: () => void;
-  appTheme: AppTheme;
-  onAppThemeChange: (value: AppTheme) => void;
-}
-
-interface Props extends Omit<ContentProps, 'titleId'> {
-  isOpen: boolean;
-}
+import type { ContentProps, Media, Props } from './types';
 
 const Content = ({ project, titleId, onClose, appTheme, onAppThemeChange }: ContentProps) => {
   const { name, year, url, sourceUrl, summary, usage, stack, screens, decisions, built, Diagram } =
@@ -146,7 +133,7 @@ const Content = ({ project, titleId, onClose, appTheme, onAppThemeChange }: Cont
 /** The whole story of a project, over the full screen. */
 const CaseStudy = ({ isOpen, onClose, ...content }: Props) => {
   const titleId = useId();
-  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)', { noSsr: true });
+  const reducedMotion = useMediaQuery(PREFERS_REDUCED_MOTION, { noSsr: true });
 
   return (
     <Dialog

@@ -1,19 +1,8 @@
-interface DiagramNode {
-  x: number;
-  y: number;
-  width: number;
-  title: string;
-  detail?: string;
-  /** On the main path, from the browser to the database. */
-  main?: boolean;
-}
+import type { Arrangement } from '../components/SecretSantaDiagram/types';
 
-export interface Arrangement {
-  viewBox: string;
-  nodes: DiagramNode[];
-  /** SVG paths, each ending in an arrowhead. */
-  arrows: string[];
-}
+/** Read out in place of the drawing. */
+export const DESCRIPTION =
+  'Architecture: the browser calls the API, which checks who is asking through Google sign-in and calls the services. The services hold the rules and secrecy, and are the only part that talks to Postgres, Gmail and link previews.';
 
 export const NODE_HEIGHT = 46;
 

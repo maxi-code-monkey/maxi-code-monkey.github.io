@@ -1,25 +1,16 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
+import {
+  BLOCKS,
+  CIRCLE,
+  STAGES,
+  TITLE_BAR_DOTS,
+  WINDOW,
+} from '../../constants/launch-illustration';
 import { startAt } from '../../utils/animations';
 import { useInView } from '../../utils/useInView';
-import { STAGES } from './stages';
 import { styles } from './styles';
-
-const WINDOW = { x: 4, y: 4, width: 412, height: 284, rx: 12 };
-const TITLE_BAR_DOTS = [22, 38, 54];
-const CIRCLE = { cx: 322, cy: 114, r: 46 };
-
-// The page inside the window: wireframed in Design, filled in Build.
-const BLOCKS = [
-  { x: 28, y: 62, width: 150, height: 18, fill: 'light' },
-  { x: 28, y: 90, width: 178, height: 8, fill: 'muted' },
-  { x: 28, y: 106, width: 140, height: 8, fill: 'muted' },
-  { x: 28, y: 134, width: 92, height: 30, fill: 'accent' },
-  { x: 28, y: 196, width: 108, height: 72, fill: 'muted' },
-  { x: 156, y: 196, width: 108, height: 72, fill: 'light' },
-  { x: 284, y: 196, width: 108, height: 72, fill: 'accent' },
-];
 
 /** Decorative: an app goes from sketch to live, once, when it comes into view. */
 const LaunchIllustration = () => {

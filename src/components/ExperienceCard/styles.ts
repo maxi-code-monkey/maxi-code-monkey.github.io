@@ -1,5 +1,6 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
+import { REDUCED_MOTION } from '../../constants/media-queries';
 import { fadeInUp } from '../../utils/animations';
 
 type Key =
@@ -18,8 +19,6 @@ type Key =
   | 'description'
   | 'paragraph'
   | 'link';
-
-const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 export const styles: Record<Key, SxProps<Theme>> = {
   card: (theme: Theme) => ({

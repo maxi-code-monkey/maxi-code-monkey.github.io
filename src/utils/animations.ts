@@ -1,5 +1,7 @@
 import { keyframes } from '@mui/material';
 
+import { PREFERS_REDUCED_MOTION, REDUCED_MOTION } from '../constants/media-queries';
+
 const ENTRANCE_DURATION = '1.25s';
 
 export const fadeInKeyframes = keyframes`
@@ -27,7 +29,7 @@ const fadeUpKeyframes = keyframes`
 // stacking context behind.
 export const fadeInUp = {
   animation: `${fadeInKeyframes} ${ENTRANCE_DURATION} ease-out backwards, ${fadeUpKeyframes} ${ENTRANCE_DURATION} ease-out backwards`,
-  '@media (prefers-reduced-motion: reduce)': {
+  [REDUCED_MOTION]: {
     animation: 'none',
   },
 };
@@ -48,7 +50,7 @@ export const highlightKeyframes = keyframes`from { color: inherit; }`;
 // With reduced motion and in print there is no animation, only the settled state.
 export const playOnce = (animation: ReturnType<typeof keyframes>, seconds: number) => ({
   animation: `${animation} ${seconds}s cubic-bezier(0.2, 0.8, 0.2, 1) backwards`,
-  '@media print, (prefers-reduced-motion: reduce)': { animation: 'none' },
+  [`@media print, ${PREFERS_REDUCED_MOTION}`]: { animation: 'none' },
 });
 
 export const startAt = (seconds: number) => ({ animationDelay: `${seconds}s` });
