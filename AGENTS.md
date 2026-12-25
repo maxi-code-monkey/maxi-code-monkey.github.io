@@ -28,7 +28,6 @@ Maxi Gomez's portfolio: a single page built with Create React App, TypeScript an
   - `work-experiences.ts`, `quotes.ts`, `personal-projects.ts`: the entries of each section.
   - `tech-groups.ts`: every technology in a `stack` needs a group here. A test enforces it.
 - `CONTEXT.md`: what "Work Experience" and "Personal Project" mean. Read it before adding an entry or naming something after them.
-- Some older files predate these rules, such as `PageLayout/useSectionScroll.ts`, `LaunchIllustration/stages.ts` and `SecretSantaDiagram/arrangements.ts`. Follow the rules in new code, and move old files only when asked.
 
 ## Page layout
 
@@ -55,7 +54,7 @@ Maxi Gomez's portfolio: a single page built with Create React App, TypeScript an
 - The theme's h1–h3 sizes sit in media queries that beat `sx`. A heading with its own size needs `variant="inherit"` and `component`.
 - Dialogs render outside `ScopedCssBaseline`, so they set their own font and `border-box`.
 - Entrances use `fadeInUp` with `useInView`. Sequences that play once use `playOnce` and `startAt`, with the finished state as the element's own styles. Self-starting motion ends within 5 seconds.
-- Support `prefers-reduced-motion` and print in anything that moves or hides content. Browsers leave out backgrounds in print, so text must be readable without them.
+- Support `prefers-reduced-motion` (`src/constants/media-queries.ts`) and print in anything that moves or hides content. Browsers leave out backgrounds in print, so text must be readable without them.
 
 ## Tests
 

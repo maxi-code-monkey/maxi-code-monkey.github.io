@@ -1,7 +1,6 @@
 import React, { useId } from 'react';
 import { Box, SxProps, Theme, Typography } from '@mui/material';
 
-import type { PersonalProject } from '../../modules/PersonalProjects/types';
 import { hasTwoLooks } from '../../utils/personalProjects';
 import { useCaseStudy } from '../../utils/useCaseStudy';
 import AppThemeSwitch from '../AppThemeSwitch';
@@ -10,12 +9,7 @@ import NewTabLink from '../NewTabLink';
 import Screenshot from '../Screenshot';
 
 import { sizeStyles, styles } from './styles';
-import type { CardSize } from './types';
-
-interface Props {
-  project: PersonalProject;
-  size: CardSize;
-}
+import type { Props } from './types';
 
 /** One project among several: its screenshot fills the card, and all of it opens the case study. */
 const ProjectCard = ({ project, size }: Props) => {
