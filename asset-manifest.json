@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.3164a195.css",
-    "main.js": "/static/js/main.5dda3f18.js",
+    "main.css": "/static/css/main.6264993f.css",
+    "main.js": "/static/js/main.7b201488.js",
     "static/js/787.fb771931.chunk.js": "/static/js/787.fb771931.chunk.js",
     "static/media/create-event.mp4": "/static/media/create-event.5ae01e03aa23d455e901.mp4",
     "static/media/run-draw.mp4": "/static/media/run-draw.198cc6dc6518b93f996f.mp4",
@@ -17,20 +17,28 @@
     "static/media/quotes-martin-villalba.jpeg": "/static/media/quotes-martin-villalba.38531f31ad8cce86ee6f.jpeg",
     "static/media/invitation-night.jpg": "/static/media/invitation-night.917c72f3ce53761716a4.jpg",
     "static/media/profile_pic.jpeg": "/static/media/profile_pic.b9bed693037461efb3b1.jpeg",
+    "static/media/red-hat-text-latin-wght-italic.woff2": "/static/media/red-hat-text-latin-wght-italic.e54b0363fdb43d1cffa7.woff2",
+    "static/media/red-hat-display-latin-wght-normal.woff2": "/static/media/red-hat-display-latin-wght-normal.5f35db825201f70d4c68.woff2",
+    "static/media/red-hat-text-latin-wght-normal.woff2": "/static/media/red-hat-text-latin-wght-normal.7fcfd274191ccebd2d3f.woff2",
     "static/media/Maximiliano_Gomez.pdf": "/static/media/Maximiliano_Gomez.50e7fd602ed833d5f083.pdf",
     "static/media/quotes-pablo-bonillo.jpeg": "/static/media/quotes-pablo-bonillo.b52e3763695221a876e7.jpeg",
+    "static/media/red-hat-mono-latin-wght-normal.woff2": "/static/media/red-hat-mono-latin-wght-normal.c9ddd0289ed75c821ec7.woff2",
     "static/media/quotes-fermin-molinuevo.jpeg": "/static/media/quotes-fermin-molinuevo.b565850f463300cadf7c.jpeg",
+    "static/media/red-hat-text-latin-ext-wght-italic.woff2": "/static/media/red-hat-text-latin-ext-wght-italic.05959bcd2743f8739b14.woff2",
+    "static/media/red-hat-display-latin-ext-wght-normal.woff2": "/static/media/red-hat-display-latin-ext-wght-normal.0b59b9e30df9c554436c.woff2",
+    "static/media/red-hat-text-latin-ext-wght-normal.woff2": "/static/media/red-hat-text-latin-ext-wght-normal.0a99b733cf2035ab8659.woff2",
+    "static/media/red-hat-mono-latin-ext-wght-normal.woff2": "/static/media/red-hat-mono-latin-ext-wght-normal.517edbe02623307dab8f.woff2",
     "static/media/outlook-40.svg": "/static/media/outlook-40.89a73d069175245aa25719b4390357af.svg",
     "static/media/linkedin-40.svg": "/static/media/linkedin-40.653446311f1d0288eabca0bce649140c.svg",
     "static/media/gmail-40.svg": "/static/media/gmail-40.64fa770f79ae9bfce944c7fc5b0e1906.svg",
     "static/media/github-40.svg": "/static/media/github-40.be0f090b330921608d31ff39425998f5.svg",
     "index.html": "/index.html",
-    "main.3164a195.css.map": "/static/css/main.3164a195.css.map",
-    "main.5dda3f18.js.map": "/static/js/main.5dda3f18.js.map",
+    "main.6264993f.css.map": "/static/css/main.6264993f.css.map",
+    "main.7b201488.js.map": "/static/js/main.7b201488.js.map",
     "787.fb771931.chunk.js.map": "/static/js/787.fb771931.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.3164a195.css",
-    "static/js/main.5dda3f18.js"
+    "static/css/main.6264993f.css",
+    "static/js/main.7b201488.js"
   ]
 }
