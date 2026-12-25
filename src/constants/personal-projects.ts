@@ -11,13 +11,9 @@ import AddWish from '../assets/video/secret-santa/add-wish.mp4';
 import CreateEvent from '../assets/video/secret-santa/create-event.mp4';
 import RunDraw from '../assets/video/secret-santa/run-draw.mp4';
 import SecretSantaDiagram from '../components/SecretSantaDiagram';
-import type { AppTheme, PersonalProject, ProjectScreen } from '../modules/PersonalProjects/types';
+import type { AppTheme, PersonalProject } from '../modules/PersonalProjects/types';
 
 export const APP_THEME_LABELS: Record<AppTheme, string> = { night: 'Night', day: 'Day' };
-
-/** Whether there is a Night or Day choice to offer. */
-export const hasTwoLooks = ({ screens }: PersonalProject) =>
-  screens.some(({ image }: ProjectScreen) => image === undefined);
 
 /** In order of importance: the first gets the most room in the page. */
 export const personalProjects: PersonalProject[] = [

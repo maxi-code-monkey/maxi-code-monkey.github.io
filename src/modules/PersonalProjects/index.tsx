@@ -6,8 +6,8 @@ import ProjectPoster from '../../components/ProjectPoster';
 import SectionTitle from '../../components/SectionTitle';
 import { personalProjects } from '../../constants/personal-projects';
 import type { SectionProps } from '../../constants/sections';
+import { cardSizes } from '../../utils/personalProjects';
 
-import { cardSizes } from './cardSizes';
 import { styles } from './styles';
 import type { PersonalProject } from './types';
 
