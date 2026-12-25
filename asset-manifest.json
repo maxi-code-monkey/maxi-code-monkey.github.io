@@ -1,8 +1,12 @@
 {
   "files": {
     "main.css": "/static/css/main.3164a195.css",
-    "main.js": "/static/js/main.8ab353fd.js",
+    "main.js": "/static/js/main.c3ed4bca.js",
     "static/js/787.fb771931.chunk.js": "/static/js/787.fb771931.chunk.js",
+    "static/media/create-event.mp4": "/static/media/create-event.5ae01e03aa23d455e901.mp4",
+    "static/media/run-draw.mp4": "/static/media/run-draw.198cc6dc6518b93f996f.mp4",
+    "static/media/accept-invitation.mp4": "/static/media/accept-invitation.634090d70e851fe80cb2.mp4",
+    "static/media/add-wish.mp4": "/static/media/add-wish.0e8d99e78ac6f1677bf5.mp4",
     "static/media/event-night.jpg": "/static/media/event-night.1ae5f3bda3ef38d21efe.jpg",
     "static/media/event-day.jpg": "/static/media/event-day.6d3981017292d799b0e1.jpg",
     "static/media/wishlist-day.jpg": "/static/media/wishlist-day.1c49b6fc6ae05c4591a7.jpg",
@@ -22,11 +26,11 @@
     "static/media/github-40.svg": "/static/media/github-40.be0f090b330921608d31ff39425998f5.svg",
     "index.html": "/index.html",
     "main.3164a195.css.map": "/static/css/main.3164a195.css.map",
-    "main.8ab353fd.js.map": "/static/js/main.8ab353fd.js.map",
+    "main.c3ed4bca.js.map": "/static/js/main.c3ed4bca.js.map",
     "787.fb771931.chunk.js.map": "/static/js/787.fb771931.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.3164a195.css",
-    "static/js/main.8ab353fd.js"
+    "static/js/main.c3ed4bca.js"
   ]
 }
