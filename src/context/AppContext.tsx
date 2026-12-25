@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } fro
 import { flushSync } from "react-dom";
 import { ScopedCssBaseline } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
-import type { ThemeMode } from "../constants/theme";
+import { OTHER_MODE, ThemeMode } from "../constants/theme";
 import { getTheme } from "../utils/theme";
 import { applyToDocument, readSavedMode, saveMode, skipTransitions } from "../utils/themeMode";
 import { ThemeModeContext } from "./ThemeModeContext";
@@ -41,7 +41,7 @@ const AppContext = ({ children }: Props) => {
   }, []);
 
   const toggleMode = useCallback(() => {
-    const next = mode === "dark" ? "light" : "dark";
+    const next = OTHER_MODE[mode];
     saveMode(next);
     skipTransitions();
     setMode(next);

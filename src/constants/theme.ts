@@ -1,5 +1,8 @@
 export type ThemeMode = 'dark' | 'light';
 
+/** The theme the switch changes to, from each one. */
+export const OTHER_MODE: Record<ThemeMode, ThemeMode> = { dark: 'light', light: 'dark' };
+
 // The script in `public/index.html` repeats this key and the two `background.default` colours,
 // to paint the page before the app loads. Change them together.
 export const THEME_STORAGE_KEY = 'portfolio-theme';
@@ -25,7 +28,7 @@ export const PALETTES = {
     },
     success: { main: '#74dd92' }, // Added
     error: { main: '#ff9a9a' }, // Removed
-    info: { main: '#c3a6ff' }, // Closed jobs' commits
+    info: { main: '#c3a6ff' }, // Commits of closed Work Experience cards
   },
   light: {
     primary: { main: '#b83a14', contrastText: '#ffffff' },

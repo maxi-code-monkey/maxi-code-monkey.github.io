@@ -22,29 +22,25 @@ const fadeUpKeyframes = keyframes`
   }
 `;
 
-// Fade-in and fade-up run together with the same duration.
 // Only opacity and transform are animated, so the browser runs them on the compositor
 // without layout or paint work. `backwards` keeps the element hidden and offset until the
 // animations start, and drops the transform once they finish so it leaves no lasting
 // stacking context behind.
-export const fadeInUp = {
-  animation: `${fadeInKeyframes} ${ENTRANCE_DURATION} ease-out backwards, ${fadeUpKeyframes} ${ENTRANCE_DURATION} ease-out backwards`,
+const entrance = (...animations: ReturnType<typeof keyframes>[]) => ({
+  animation: animations
+    .map((animation) => `${animation} ${ENTRANCE_DURATION} ease-out backwards`)
+    .join(', '),
   [REDUCED_MOTION]: {
     animation: 'none',
   },
   // Printing halfway through would leave it faint.
   '@media print': { animation: 'none' },
-};
+});
+
+export const fadeInUp = entrance(fadeInKeyframes, fadeUpKeyframes);
 
 // Without the movement, for what has a commit on the branch line or contains one.
-export const fadeIn = {
-  animation: `${fadeInKeyframes} ${ENTRANCE_DURATION} ease-out backwards`,
-  [REDUCED_MOTION]: {
-    animation: 'none',
-  },
-  // Printing halfway through would leave it faint.
-  '@media print': { animation: 'none' },
-};
+export const fadeIn = entrance(fadeInKeyframes);
 
 const STAGGER_STEP_MS = 120;
 const STAGGER_MAX_STEPS = 3;
