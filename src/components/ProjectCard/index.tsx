@@ -8,9 +8,8 @@ import CaseStudy from '../CaseStudy';
 import NewTabLink from '../NewTabLink';
 import Screenshot from '../Screenshot';
 
-import { CardSize, sizeStyles, styles } from './styles';
-
-export type { CardSize };
+import { sizeStyles, styles } from './styles';
+import type { CardSize } from './types';
 
 interface Props {
   project: PersonalProject;

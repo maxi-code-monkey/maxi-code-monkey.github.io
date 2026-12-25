@@ -1,7 +1,6 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
-/** Columns × rows on a wide screen: 2×2, 4×1, 2×1 and 1×1. */
-export type CardSize = 'large' | 'full' | 'wide' | 'small';
+import type { CardSize } from './types';
 
 type Key = 'card' | 'image' | 'content' | 'name' | 'open' | 'text' | 'link' | 'themeSwitch';
 
@@ -9,8 +8,8 @@ const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 /** How opaque the shade is where the text starts. Below 0.8, a white screenshot shows through too much. */
 const SHADE = 0.88;
-/** The width of the text beside the image, with the card's padding. */
-const TEXT_WIDTH = '17.5rem';
+/** The width of the text beside the image, with the card's padding. Narrow cards keep some image clear. */
+const TEXT_WIDTH = 'min(17.5rem, 56%)';
 /** The height of the shade above the text. Leaves room for the Night/Day switch too. */
 const FADE = '5rem';
 
@@ -117,10 +116,12 @@ const besideImage = (theme: Theme) => ({
       background: `linear-gradient(to right, ${theme.palette.background.default}, ${alpha(
         theme.palette.background.default,
         SHADE
-      )} ${TEXT_WIDTH}, ${alpha(theme.palette.background.default, 0)} calc(${TEXT_WIDTH} + 7rem))`,
+      )} ${TEXT_WIDTH}, ${alpha(theme.palette.background.default, 0)} calc(${TEXT_WIDTH} + min(7rem, 22%)))`,
     },
   },
 });
+
+const oneRow = { minHeight: { xs: '16rem', sm: 0 } };
 
 export const sizeStyles: Record<CardSize, SxProps<Theme>> = {
   large: {
@@ -132,14 +133,10 @@ export const sizeStyles: Record<CardSize, SxProps<Theme>> = {
     '@media print': { '& > img': { height: '22rem' } },
   },
   full: (theme: Theme) => ({
+    ...oneRow,
+    ...besideImage(theme),
     gridColumn: { sm: 'span 2', md: 'span 4' },
-    minHeight: { xs: '16rem', sm: 0 },
-    ...besideImage(theme),
   }),
-  wide: (theme: Theme) => ({
-    gridColumn: { sm: 'span 2' },
-    minHeight: { xs: '16rem', sm: 0 },
-    ...besideImage(theme),
-  }),
-  small: { minHeight: { xs: '16rem', sm: 0 } },
+  wide: (theme: Theme) => ({ ...oneRow, ...besideImage(theme), gridColumn: { sm: 'span 2' } }),
+  small: oneRow,
 };

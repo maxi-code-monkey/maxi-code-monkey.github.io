@@ -1,4 +1,4 @@
-import type { CardSize } from '../../components/ProjectCard';
+import type { CardSize } from '../../components/ProjectCard/types';
 
 /**
  * The size of each card, for two projects or more, so that the grid has no gaps on four columns
