@@ -1,5 +1,7 @@
 import { SxProps, Theme } from '@mui/material';
 
+import { FONT_DISPLAY } from '../../constants/fonts';
+
 type Key = 'poster' | 'screenshot' | 'nameRow' | 'name' | 'themeSwitch' | 'summary' | 'actions';
 
 export const styles: Record<Key, SxProps<Theme>> = {
@@ -26,7 +28,8 @@ export const styles: Record<Key, SxProps<Theme>> = {
     gridRow: 2,
     marginBottom: { md: '1rem' },
     fontSize: { xs: '2.5rem', md: 'clamp(2rem, 3.6vw, 2.75rem)' },
-    fontWeight: 700,
+    fontFamily: FONT_DISPLAY,
+    fontWeight: 800,
     lineHeight: 1,
     letterSpacing: '-0.03em',
     color: theme.palette.text.disabled,

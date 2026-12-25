@@ -8,13 +8,13 @@ import ExperienceCard from '../../components/ExperienceCard';
 
 import { styles } from './styles';
 
-const WorkExperience = ({ id, number, title }: SectionProps) => {
+const WorkExperience = ({ id, number, title, isLast }: SectionProps) => {
   // One role open at a time; null when all are closed, which is how the section starts.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <Box sx={styles.sectionContainer} id={id}>
-      <SectionTitle number={number} name={title} />
+      <SectionTitle number={number} name={title} isLast={isLast} />
       <Box className='text-container' sx={styles.experienceContainer}>
         {WorkExperiences.map((experience, index) => (
           <ExperienceCard

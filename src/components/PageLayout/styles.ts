@@ -1,14 +1,12 @@
 import { SxProps, Theme } from '@mui/material';
 
-import { CONTENT_PADDING_X } from '../../constants/layout';
+import { BRANCH_OUTSIDE, BRANCH_X, CONTENT_PADDING_X } from '../../constants/layout';
 
 type Key = 'pageLayout' | 'header' | 'sections' | 'sectionsContent';
 
 export const styles: Record<Key, SxProps<Theme>> = {
-  pageLayout: () => ({
-    backgroundImage: `url("https://img.freepik.com/premium-vector/blue-polygon-dark-background-square-social-template-vector_53876-170115.jpg?semt=ais_hybrid&w=740")`,
-    // https://img.freepik.com/free-vector/futuristic-background-with-lines_23-2148487905.jpg?semt=ais_hybrid&w=740
-    backgroundSize: 'cover',
+  pageLayout: (theme: Theme) => ({
+    backgroundColor: theme.palette.background.default,
     height: '100vh',
     // A phone browser's toolbar covers the bottom of 100vh, where the section links are.
     '@supports (height: 100dvh)': { height: '100dvh' },
@@ -36,8 +34,26 @@ export const styles: Record<Key, SxProps<Theme>> = {
     overflowAnchor: 'none',
     '@media print': { overflow: 'visible' },
   },
-  sectionsContent: {
+  sectionsContent: (theme: Theme) => ({
+    // The commits on the branch line are placed from here.
+    position: 'relative',
     padding: { xs: '1rem', md: `2rem ${CONTENT_PADDING_X}` },
+    '--branch-x': '1.125rem',
+    '&&': { paddingLeft: '2.5rem' },
+    [BRANCH_OUTSIDE]: {
+      '--branch-x': `calc(${CONTENT_PADDING_X} - 2.25rem)`,
+      '&&': { paddingLeft: CONTENT_PADDING_X },
+    },
+    // The branch line.
+    '&::before': {
+      content: '""',
+      position: 'absolute',
+      insetBlock: 0,
+      left: `calc(${BRANCH_X} - 1.5px)`,
+      width: '3px',
+      backgroundColor: theme.palette.text.disabled,
+      '@media print': { display: 'none' },
+    },
     '.about-container': { marginBottom: { md: '4.5rem' } },
-  },
+  }),
 };

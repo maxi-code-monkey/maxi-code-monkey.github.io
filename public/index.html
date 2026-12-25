@@ -4,7 +4,21 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#17161e" />
+    <script>
+      // Paints the page in the visitor's theme before the app loads, so that it doesn't flash.
+      // Repeats the storage key and the page colours of src/constants/theme.ts: change them together.
+      (function () {
+        var mode = 'dark';
+        try {
+          if (localStorage.getItem('portfolio-theme') === 'light') mode = 'light';
+        } catch (error) {}
+        var color = mode === 'light' ? '#f3f3f8' : '#17161e';
+        document.documentElement.style.colorScheme = mode;
+        document.documentElement.style.backgroundColor = color;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', color);
+      })();
+    </script>
     <meta
       name="description"
       content="Web site created using create-react-app"

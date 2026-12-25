@@ -1,28 +1,12 @@
 import { createTheme } from "@mui/material/styles";
 
-export const getTheme = () => {
+import { FONT_DISPLAY, FONT_TEXT } from "../constants/fonts";
+import { PALETTES, ThemeMode } from "../constants/theme";
+
+export const getTheme = (mode: ThemeMode) => {
   const theme = createTheme({
-    palette: {
-      mode: "dark",
-      primary: {
-        main: "#57cbff",
-        light: "#45a29e",
-        dark: "#0b0c10",
-      },
-      secondary: {
-        main: "#57cbff",
-        dark: "#112240",
-      },
-      background: {
-        default: "#000c1c", // Modules Background
-        paper: "#ccd6f6", // Header Border
-      },
-      text: {
-        primary: "#ccd6f6", // Name & Section´s Title
-        secondary: "#8892b0", // Title and Section´s Text
-        disabled: "#57cbff", // Links & Other Stuff
-      },
-    },
+    palette: { mode, ...PALETTES[mode] },
+    typography: { fontFamily: FONT_TEXT },
     transitions: {
       duration: {
         shortest: 150,
@@ -51,7 +35,9 @@ export const getTheme = () => {
     },
   });
 
+  // These replace MUI's own entries, with the family too.
   theme.typography.h1 = {
+    fontFamily: FONT_DISPLAY,
     fontSize: "3rem",
     lineHeight: "3rem",
     "@media (min-width:600px)": {
@@ -65,6 +51,7 @@ export const getTheme = () => {
   };
 
   theme.typography.h2 = {
+    fontFamily: FONT_DISPLAY,
     fontSize: "2rem",
     lineHeight: "2rem",
     fontWeight: "normal",
@@ -79,6 +66,7 @@ export const getTheme = () => {
   };
 
   theme.typography.h3 = {
+    fontFamily: FONT_TEXT,
     fontSize: "1.5rem",
     lineHeight: "1.5rem",
     fontWeight: "normal",
@@ -90,8 +78,9 @@ export const getTheme = () => {
   };
 
   theme.typography.body1 = {
-    fontSize: "1.25rem",
-    lineHeight: "1.25rem",
+    fontFamily: FONT_TEXT,
+    fontSize: "1.125rem",
+    lineHeight: 1.5,
   };
 
   return theme;

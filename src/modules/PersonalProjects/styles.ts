@@ -7,8 +7,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     textAlign: 'left',
     display: 'flex',
     flexDirection: 'column',
-    // Section titles alternate sides: this one is on the right.
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
     paddingBlockStart: '100px',
   },
   poster: { width: '100%' },

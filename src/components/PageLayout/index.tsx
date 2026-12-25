@@ -29,7 +29,13 @@ const PageLayout = ({ sections = defaultSections }: Props) => {
         <Box sx={styles.sectionsContent}>
           {sections.map(({ id, title, Component, className }, index) => {
             const element = (
-              <Component key={id} id={id} number={sectionNumber(index)} title={title} />
+              <Component
+                key={id}
+                id={id}
+                number={sectionNumber(index)}
+                title={title}
+                isLast={index === sections.length - 1}
+              />
             );
             return className ? (
               <Box key={id} className={className}>

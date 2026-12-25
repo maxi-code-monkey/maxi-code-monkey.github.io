@@ -8,7 +8,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'flex-start',
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
     paddingBlockStart: '100px',
     paddingRight: { xs: '1.5rem', md: 0 },
   }),

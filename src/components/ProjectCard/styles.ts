@@ -1,13 +1,17 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
+import { FONT_DISPLAY } from '../../constants/fonts';
 import { REDUCED_MOTION } from '../../constants/media-queries';
 
 import type { CardSize } from './types';
 
 type Key = 'card' | 'image' | 'content' | 'name' | 'open' | 'text' | 'link' | 'themeSwitch';
 
-/** How opaque the shade is where the text starts. Below 0.8, a white screenshot shows through too much. */
-const SHADE = 0.88;
+/**
+ * How opaque the shade is where the text starts. Any less, and links lose their 4.5:1 of contrast
+ * in the light theme over a black screenshot.
+ */
+const SHADE = 0.94;
 /** The width of the text beside the image, with the card's padding. Narrow cards keep some image clear. */
 const TEXT_WIDTH = 'min(17.5rem, 56%)';
 /** The height of the shade above the text. Leaves room for the Night/Day switch too. */
@@ -61,7 +65,8 @@ export const styles: Record<Key, SxProps<Theme>> = {
   }),
   name: {
     fontSize: '1.375rem',
-    fontWeight: 700,
+    fontFamily: FONT_DISPLAY,
+    fontWeight: 800,
     lineHeight: 1.1,
     letterSpacing: '-0.02em',
     overflowWrap: 'anywhere',

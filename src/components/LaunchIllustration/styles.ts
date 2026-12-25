@@ -39,9 +39,10 @@ export const styles: Record<Key, SxProps<Theme>> = {
     },
     '& .wire': { fill: 'none', stroke: theme.palette.text.secondary, strokeWidth: 1.5 },
     '& .surface': { fill: theme.palette.secondary.dark },
-    '& .light': { fill: theme.palette.text.primary },
+    '& .light': { fill: theme.palette.text.disabled },
     '& .muted': { fill: theme.palette.text.secondary },
-    '& .accent': { fill: theme.palette.text.disabled },
+    '& .muted.grow': { fill: theme.palette.info.main },
+    '& .accent': { fill: theme.palette.success.main },
     '& .on-accent': { fill: theme.palette.background.default },
 
     '& .fade': playOnce(fadeInKeyframes, 0.8),

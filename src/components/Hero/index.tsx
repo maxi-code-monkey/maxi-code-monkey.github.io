@@ -12,8 +12,8 @@ import BodyButton from '../BodyButton';
 import LaunchIllustration from '../LaunchIllustration';
 import { styles } from './styles';
 
-const words = HEADLINE.flatMap(({ text, stage }) =>
-  text.split(' ').map((word) => ({ word, stage }))
+const words = HEADLINE.flatMap(({ text, highlight }) =>
+  text.split(' ').map((word) => ({ word, highlight }))
 );
 
 const Hero = () => (
@@ -21,15 +21,16 @@ const Hero = () => (
     <Box>
       {/* The spaces between the words are real, so it reads as one sentence. */}
       <Typography sx={styles.headline}>
-        {words.map(({ word, stage }, index) => (
+        {words.map(({ word, highlight }, index) => (
           <React.Fragment key={`${index}-${word}`}>
             {index > 0 && ' '}
             <Box
               component="span"
-              sx={stage ? styles.highlightedWord : styles.word}
-              style={stage ? startAt(STAGES[stage] + HIGHLIGHT_DELAY) : undefined}
+              className={highlight?.change}
+              sx={highlight ? styles.highlightedWord : styles.word}
+              style={highlight ? startAt(STAGES[highlight.stage] + HIGHLIGHT_DELAY) : undefined}
             >
-              <Box component="span" sx={styles.risingWord} style={startAt(index * WORD_STEP)}>
+              <Box component="span" className="rising" sx={styles.risingWord} style={startAt(index * WORD_STEP)}>
                 {word}
               </Box>
             </Box>

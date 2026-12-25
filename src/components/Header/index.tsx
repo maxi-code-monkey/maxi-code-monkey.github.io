@@ -9,6 +9,7 @@ import { ReactComponent as GmailIcon } from '../../assets/svg/gmail-40.svg';
 
 import { profile } from '../../constants/profile';
 import { mailto } from '../../utils/profile';
+import ThemeSwitch from '../ThemeSwitch';
 import { styles } from './styles';
 
 interface Props {
@@ -49,6 +50,7 @@ const Header = ({ compact = false }: Props) => {
             <GmailIcon />
           </Link>
         </Box>
+        <ThemeSwitch />
       </Box>
     </Box>
   );

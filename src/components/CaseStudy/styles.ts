@@ -1,5 +1,7 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
+import { FONT_DISPLAY, FONT_MONO } from '../../constants/fonts';
+
 type Key =
   | 'dialog'
   | 'paper'
@@ -71,13 +73,15 @@ export const styles: Record<Key, SxProps<Theme>> = {
     marginBottom: '2rem',
   },
   name: (theme: Theme) => ({
+    fontFamily: FONT_DISPLAY,
     fontSize: 'clamp(3rem, 9vw, 7rem)',
-    fontWeight: 700,
+    fontWeight: 800,
     lineHeight: 1,
     letterSpacing: '-0.03em',
     color: theme.palette.text.disabled,
   }),
   year: (theme: Theme) => ({
+    fontFamily: FONT_MONO,
     fontSize: { xs: '1.25rem', md: '1.75rem' },
     lineHeight: 1,
     color: theme.palette.text.secondary,

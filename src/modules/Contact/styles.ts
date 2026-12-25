@@ -5,16 +5,14 @@ type Key = 'sectionContainer' | 'message' ;
 export const styles: Record<Key, SxProps<Theme>> = {
   sectionContainer: (theme: Theme) => ({
     minHeight: '600px',
-    textAlign: 'center',
+    textAlign: 'left',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'flex-start',
   }),
   message: (theme: Theme) => ({
-    padding: '0 40px 50px 40px',
-    lineHeight: '1.3',
-    textAlign: 'center',
+    paddingBottom: '50px',
     color: theme.palette.text.secondary,
     maxWidth: '600px',
     ':first-of-type': {

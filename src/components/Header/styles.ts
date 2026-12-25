@@ -20,9 +20,11 @@ const resize = (theme: Theme, properties: string[]) => ({
 // Hidden visually, still in the accessibility tree.
 const collapsed = { maxHeight: '1px', paddingTop: 0, opacity: 0 };
 
-const LINK_COUNT = 4;
+// The four links and the theme switch.
+const LINK_COUNT = 5;
 const LINK_SIZE = '2rem';
-const COMPACT_LINK_GAP = '0.375rem';
+// Closer together on the narrowest phones, to fit beside the name.
+const COMPACT_LINK_GAP = 'clamp(0.125rem, 4vw - 0.6875rem, 0.375rem)';
 
 export const styles: Record<Key, SxProps<Theme>> = {
   sectionContainer: (theme: Theme) => ({
@@ -76,7 +78,11 @@ export const styles: Record<Key, SxProps<Theme>> = {
     whiteSpace: 'nowrap',
     color: theme.palette.text.disabled,
     ...resize(theme, ['font-size', 'line-height']),
-    [COMPACT]: { fontSize: '1.25rem' },
+    [COMPACT]: { fontSize: 'clamp(1.125rem, 5.6vw, 1.25rem)' },
+    // Leaves room for the links, on the same row from here up.
+    [theme.breakpoints.between('sm', 'md')]: {
+      [OVER_THEME]: { fontSize: 'clamp(2rem, 5.6vw, 2.5rem)' },
+    },
     [theme.breakpoints.down('sm')]: {
       // As tall as the links beside it.
       [COMPACT]: { lineHeight: 1.5 },
@@ -96,7 +102,8 @@ export const styles: Record<Key, SxProps<Theme>> = {
   }),
   linksContainer: (theme: Theme) => ({
     display: 'flex',
-    gap: '1rem',
+    // From `sm` to `md`, the name and the links share a row with little room to spare.
+    gap: { xs: '1rem', sm: '0.5rem', md: '1rem' },
     ...resize(theme, ['gap', 'left', 'bottom']),
     [COMPACT]: { gap: COMPACT_LINK_GAP },
     [theme.breakpoints.down('sm')]: {
