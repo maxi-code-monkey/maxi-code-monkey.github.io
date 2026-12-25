@@ -10,13 +10,13 @@ import { yearsSince } from '../../utils/profile';
 import { styles } from './styles';
 import Hero from '../../components/Hero';
 
-const About = ({ id, number, title }: SectionProps) => {
+const About = ({ id, number, title, isLast }: SectionProps) => {
   const yearsOfExperience = yearsSince(profile.careerStartYear);
   const yearsOfExperienceusingReact = yearsSince(profile.reactStartYear);
 
   return (
     <Box sx={styles.sectionContainer} id={id}>
-      <SectionTitle number={number} name={title} />
+      <SectionTitle number={number} name={title} isLast={isLast} />
       <Hero />
       <Box className='text-container' sx={styles.textContainer}>
         <Typography sx={styles.message} variant="body1">

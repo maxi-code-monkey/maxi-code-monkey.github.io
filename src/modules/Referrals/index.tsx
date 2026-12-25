@@ -8,10 +8,10 @@ import { ReferralQuotes } from '../../constants/quotes';
 
 import { styles } from './styles';
 
-const Referrals = ({ id, number, title }: SectionProps) => {
+const Referrals = ({ id, number, title, isLast }: SectionProps) => {
   return (
     <Box sx={styles.sectionContainer} id={id}>
-      <SectionTitle number={number} name={title} />
+      <SectionTitle number={number} name={title} isLast={isLast} />
       <QuoteList quotes={ReferralQuotes} />
     </Box>
   );

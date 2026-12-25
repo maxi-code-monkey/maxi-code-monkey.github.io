@@ -32,6 +32,18 @@ export const fadeInUp = {
   [REDUCED_MOTION]: {
     animation: 'none',
   },
+  // Printing halfway through would leave it faint.
+  '@media print': { animation: 'none' },
+};
+
+// Without the movement, for what has a commit on the branch line or contains one.
+export const fadeIn = {
+  animation: `${fadeInKeyframes} ${ENTRANCE_DURATION} ease-out backwards`,
+  [REDUCED_MOTION]: {
+    animation: 'none',
+  },
+  // Printing halfway through would leave it faint.
+  '@media print': { animation: 'none' },
 };
 
 const STAGGER_STEP_MS = 120;
@@ -42,8 +54,8 @@ const STAGGER_MAX_STEPS = 3;
 export const staggerDelay = (index: number) =>
   `${Math.min(index, STAGGER_MAX_STEPS) * STAGGER_STEP_MS}ms`;
 
-// Turns text to its own colour, starting from its parent's.
-export const highlightKeyframes = keyframes`from { color: inherit; }`;
+// Turns text to its own colours, starting from its parent's.
+export const highlightKeyframes = keyframes`from { color: inherit; background-color: transparent; }`;
 
 // For a sequence that plays once and settles on the element's own styles. Set `animationDelay`
 // on the element to place it in the sequence: `backwards` holds the first keyframe until then.

@@ -1,6 +1,5 @@
 import React, { Suspense } from "react";
 
-import { withScopedCss } from './hoc/withScopedCss';
 import AppContext from "./context/AppContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Spinner from "./components/Spinner";
@@ -20,4 +19,4 @@ const App = () => {
   );
 };
 
-export default withScopedCss(App);
+export default App;

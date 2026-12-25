@@ -17,13 +17,13 @@ interface Props extends SectionProps {
 }
 
 /** A poster for a project on its own, and a mosaic of cards for several. */
-const PersonalProjects = ({ id, number, title, projects = personalProjects }: Props) => {
+const PersonalProjects = ({ id, number, title, isLast, projects = personalProjects }: Props) => {
   const isMosaic = projects.length > 1;
   const sizes = isMosaic ? cardSizes(projects.length) : [];
 
   return (
     <Box sx={styles.sectionContainer} id={id}>
-      <SectionTitle number={number} name={title} />
+      <SectionTitle number={number} name={title} isLast={isLast} />
       {isMosaic ? (
         <Box sx={styles.mosaic}>
           {projects.map((project, i) => (

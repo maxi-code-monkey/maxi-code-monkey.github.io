@@ -1,5 +1,7 @@
 import { SxProps, Theme } from '@mui/material';
 
+import { FONT_TEXT } from '../../constants/fonts';
+
 type Key =
   | 'container'
   | 'tabs'
@@ -70,6 +72,7 @@ export const styles: Record<Key, SxProps<Theme>> = {
     gap: '0.4rem',
   },
   name: (theme) => ({
+    fontFamily: FONT_TEXT,
     color: theme.palette.text.disabled,
     fontSize: '1.2rem',
   }),

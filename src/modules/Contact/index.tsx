@@ -7,9 +7,9 @@ import { profile } from '../../constants/profile';
 import { mailto } from '../../utils/profile';
 import { styles } from './styles';
 
-const Contact = ({ id, number, title }: SectionProps) => (
+const Contact = ({ id, number, title, isLast }: SectionProps) => (
   <Box sx={styles.sectionContainer} id={id}>
-    <SectionTitle number={number} name={title} />
+    <SectionTitle number={number} name={title} isLast={isLast} />
     <Typography sx={styles.message} variant="body1">
       I´m always looking to hear about new opportunities and challenges, so, my inbox is always open.
     </Typography>

@@ -32,7 +32,9 @@ Maxi Gomez's portfolio: a single page built with Create React App, TypeScript an
 ## Page layout
 
 - The sections area is the scroll container. The window scrolls only in print, where everything flows across pages.
-- Section titles alternate sides, starting on the left, and the last is centred. Each module's `styles.ts` sets its side, so adding or moving a section means checking the ones after it.
+- The page reads as a commit history. The branch line runs down the left of the sections, outside the content from 1240px up, and `PageLayout` sets its place (`BRANCH_X`). Section titles and Work Experience cards draw their commits on it with `commit` (`src/utils/commitHistory.ts`).
+- A commit is placed from the sections' content. An ancestor in between with a `transform` or a `position` takes it off the line, so entrances there use `fadeIn`, which doesn't move, instead of `fadeInUp`.
+- Every section title is on the left. The last section gets the `HEAD` label through `isLast`, which each module passes to its `SectionTitle`.
 - The header, sections and bottom bar share their side padding through `CONTENT_PADDING_X` (`src/constants/layout.ts`).
 - `useSectionScroll` moves scroll and focus to a section's title, and keeps a followed link marked until the visitor scrolls.
 
@@ -50,10 +52,15 @@ Maxi Gomez's portfolio: a single page built with Create React App, TypeScript an
 ## Styling
 
 - Each `styles.ts` exports `styles: Record<Key, SxProps<Theme>>`, used as `sx={styles.foo}`.
-- Take colours from the theme (`src/utils/theme.ts`).
+- There are two themes, Dark (the default) and Light, with the same colour roles (`PALETTES`, in `src/constants/theme.ts`). Ask the theme for a role and never check which one is active. `text.disabled` is the accent, and `secondary.dark` the surface colour, even in Light.
+- `AppContext` owns the visitor's choice: it saves it, applies it to the document, and prints in Light. Components reach it through `useThemeMode`.
+- The script in `public/index.html` repeats the storage key and the two page colours. Change them together.
+- Text needs 4.5:1 of contrast on every background it's used on, in both themes.
+- Fonts are served with the site, never from another one. Their families are in `src/constants/fonts.ts`: display for names and titles, mono for numbers, dates and technologies, and text for the rest.
+- Decorative text, such as the signs and `HEAD`, stays out of the accessibility tree: `aria-hidden`, or `decorativeText` in CSS `content`.
 - The theme's h1–h3 sizes sit in media queries that beat `sx`. A heading with its own size needs `variant="inherit"` and `component`.
 - Dialogs render outside `ScopedCssBaseline`, so they set their own font and `border-box`.
-- Entrances use `fadeInUp` with `useInView`. Sequences that play once use `playOnce` and `startAt`, with the finished state as the element's own styles. Self-starting motion ends within 5 seconds.
+- Entrances use `fadeInUp`, or `fadeIn` in the sections, with `useInView`. Sequences that play once use `playOnce` and `startAt`, with the finished state as the element's own styles. Self-starting motion ends within 5 seconds.
 - Support `prefers-reduced-motion` (`src/constants/media-queries.ts`) and print in anything that moves or hides content. Browsers leave out backgrounds in print, so text must be readable without them.
 
 ## Tests
@@ -61,7 +68,7 @@ Maxi Gomez's portfolio: a single page built with Create React App, TypeScript an
 - Test what a visitor can see and do, through roles and accessible names. Tests sit next to their module or component.
 - `src/App.test.tsx` asserts the real content, so changing sections or profile facts usually means updating it.
 - jsdom has no `IntersectionObserver`: `useInView` starts visible there, and testing the observer means mocking it.
-- For visual changes, also check 320, 600, 900 and 1280px, keyboard only, and print.
+- For visual changes, also check 320, 600, 900 and 1280px, both themes, keyboard only, and print.
 
 ## Issues
 

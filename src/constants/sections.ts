@@ -16,6 +16,8 @@ export interface SectionProps {
   id: string;
   number: string;
   title: string;
+  /** The page ends with it. */
+  isLast?: boolean;
 }
 
 export interface SectionDeclaration {
@@ -30,8 +32,8 @@ export interface SectionDeclaration {
 }
 
 /**
- * Ordered page sections. Displayed numbers (01, 02, ...) come from
- * position in this list, so reordering or adding one is a one-place change.
+ * Ordered page sections. Displayed numbers (01, 02, ...) and the last
+ * section's label come from position in this list, so reordering or adding one is a one-place change.
  */
 export const sections: SectionDeclaration[] = [
   { id: 'about', title: 'About Me', Component: About, Icon: PersonOutlineIcon, className: 'about-container' },

@@ -13,6 +13,15 @@ const expectPlainLink = (link: HTMLElement) => {
   expect(link.closest("button")).toBeNull();
 };
 
+// One test's choice of theme must not reach the next.
+const forgetTheme = () => {
+  window.localStorage.clear();
+  document.documentElement.removeAttribute("style");
+};
+
+beforeEach(forgetTheme);
+afterEach(forgetTheme);
+
 describe("App", () => {
   it("renders the profile heading and the five section titles", () => {
     render(<App />);
@@ -469,6 +478,102 @@ describe("App", () => {
         expect(paused).toEqual([first]);
         pause.mockRestore();
       });
+    });
+  });
+
+  describe("theme", () => {
+    const toLight = () => screen.getByRole("button", { name: "Switch to light theme" });
+    const toDark = () => screen.getByRole("button", { name: "Switch to dark theme" });
+    const colorScheme = () => document.documentElement.style.colorScheme;
+
+    it("is dark for a first visit, and offers light", () => {
+      render(<App />);
+
+      expect(toLight()).toBeInTheDocument();
+      expect(colorScheme()).toBe("dark");
+    });
+
+    it("switches to light and back, and keeps focus on the switch", () => {
+      render(<App />);
+
+      userEvent.click(toLight());
+      expect(toDark()).toHaveFocus();
+      expect(colorScheme()).toBe("light");
+
+      userEvent.click(toDark());
+      expect(toLight()).toHaveFocus();
+      expect(colorScheme()).toBe("dark");
+    });
+
+    it("remembers the choice for the next visit", () => {
+      const { unmount } = render(<App />);
+      userEvent.click(toLight());
+      unmount();
+      document.documentElement.removeAttribute("style");
+
+      render(<App />);
+
+      expect(toDark()).toBeInTheDocument();
+      expect(colorScheme()).toBe("light");
+    });
+
+    it("is dark when the saved choice is unknown", () => {
+      const { unmount } = render(<App />);
+      userEvent.click(toLight());
+      unmount();
+      Object.keys(window.localStorage).forEach((key) =>
+        window.localStorage.setItem(key, "sepia")
+      );
+      expect(window.localStorage).toHaveLength(1);
+
+      render(<App />);
+
+      expect(toLight()).toBeInTheDocument();
+      expect(colorScheme()).toBe("dark");
+    });
+
+    it("still switches when the browser blocks storage", () => {
+      const block = () => {
+        throw new Error("Storage is blocked");
+      };
+      const blocked = [
+        jest.spyOn(Storage.prototype, "getItem").mockImplementation(block),
+        jest.spyOn(Storage.prototype, "setItem").mockImplementation(block),
+      ];
+      try {
+        render(<App />);
+
+        userEvent.click(toLight());
+
+        expect(toDark()).toBeInTheDocument();
+        expect(colorScheme()).toBe("light");
+      } finally {
+        blocked.forEach((spy) => spy.mockRestore());
+      }
+    });
+
+    it("keeps an open Work Experience card open", () => {
+      render(<App />);
+      const card = screen.getByRole("button", { name: /DevBase/ });
+      userEvent.click(card);
+
+      userEvent.click(toLight());
+
+      expect(card).toBeInTheDocument();
+      expect(card).toHaveAttribute("aria-expanded", "true");
+    });
+
+    it("prints in light without changing the visitor's choice", () => {
+      const { unmount } = render(<App />);
+
+      fireEvent(window, new Event("beforeprint"));
+      expect(colorScheme()).toBe("light");
+      fireEvent(window, new Event("afterprint"));
+      expect(colorScheme()).toBe("dark");
+
+      unmount();
+      render(<App />);
+      expect(toLight()).toBeInTheDocument();
     });
   });
 

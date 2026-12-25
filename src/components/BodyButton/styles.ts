@@ -4,7 +4,8 @@ import type { ButtonSize } from './types';
 const base = (theme: Theme) => ({
   textTransform: 'none',
   textAlign: 'center',
-  // The default hover colour is the surface colour, too dark for the filled button's text.
+  borderRadius: '8px',
+  // The default hover colour is the surface colour, too close to the filled button's text.
   '&.MuiButton-contained:hover': { backgroundColor: theme.palette.secondary.light },
   // Set apart from the button, so it also shows against the filled one.
   '&:focus-visible': {
