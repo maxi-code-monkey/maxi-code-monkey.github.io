@@ -1,7 +1,8 @@
 import React, { useId } from 'react';
 import { Box, Typography } from '@mui/material';
 
-import { hasTwoLooks, PersonalProject } from '../../constants/personal-projects';
+import { hasTwoLooks } from '../../constants/personal-projects';
+import type { PersonalProject } from '../../modules/PersonalProjects/types';
 import { useCaseStudy } from '../../utils/useCaseStudy';
 import AppThemeSwitch from '../AppThemeSwitch';
 import BodyButton from '../BodyButton';

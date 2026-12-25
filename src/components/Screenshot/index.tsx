@@ -1,7 +1,8 @@
 import React from 'react';
 import { Box, SxProps, Theme } from '@mui/material';
 
-import { APP_THEME_LABELS, AppTheme, ProjectScreen } from '../../constants/personal-projects';
+import { APP_THEME_LABELS } from '../../constants/personal-projects';
+import type { AppTheme, ProjectScreen } from '../../modules/PersonalProjects/types';
 
 import { styles } from './styles';
 
